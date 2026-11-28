@@ -7,8 +7,8 @@
 <p align="center"><strong>See the model. See the cost. See the route.</strong><br />A local-first AI workstation for thoughtful, hardware-aware model orchestration.</p>
 
 <p align="center">
-  <a href="https://github.com/Wilfy1979/memoryos/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Wilfy1979/memoryos/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
-  <a href="https://github.com/Wilfy1979/memoryos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-9b8b6b.svg?style=flat-square" alt="MIT license" /></a>
+  <a href="https://github.com/jupiter1ne/memoryos/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jupiter1ne/memoryos/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
+  <a href="https://github.com/jupiter1ne/memoryos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-9b8b6b.svg?style=flat-square" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-34495e.svg?style=flat-square" alt="Python 3.11+" />
 </p>
 
@@ -21,7 +21,7 @@ MemoryOS brings a lightweight intent router, persistent local project memory, an
 ## Start here
 
 ```bash
-git clone https://github.com/Wilfy1979/memoryos.git
+git clone https://github.com/jupiter1ne/memoryos.git
 cd memoryos
 python3 -B verify.py
 python3 -B apps/jupiter_studio.py
@@ -50,11 +50,11 @@ python3 -B verify.py --json   # machine-readable report
 - [Architecture](ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 - [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md) · [Recorded baseline](docs/BENCHMARK_BASELINE.md)
 - [Security and data-flow notes](SECURITY.md) · [Contributing](CONTRIBUTING.md)
-- [Screenshots](docs/screenshots/) · [Release history](https://github.com/Wilfy1979/memoryos/releases)
+- [Screenshots](docs/screenshots/) · [Release history](https://github.com/jupiter1ne/memoryos/releases)
 
 ## Repository home
 
-This is the working MemoryOS repository under **Wilfy1979**. The earlier [JupiterIsland/memoryos](https://github.com/JupiterIsland/memoryos) repository remains available as project history and reference. Issues, releases, and ongoing work should use this repository.
+This is the working MemoryOS repository under **jupiter1ne**. The earlier [JupiterIsland/memoryos](https://github.com/JupiterIsland/memoryos) repository remains available as project history and reference. Issues, releases, and ongoing work should use this repository.
 
 ## License
 
