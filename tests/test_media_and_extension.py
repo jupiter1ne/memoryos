@@ -98,6 +98,50 @@ class TestMediaAndExtensionHTTP(unittest.TestCase):
                 self.assertIn("RJMedia", data["prompt"])
                 mock_upsert.assert_called_once()
 
+    def test_patterns_list_and_ingest_with_pattern(self) -> None:
+        ext_origin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop"
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/patterns/list",
+            headers={"Origin": ext_origin},
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            self.assertEqual(resp.status, 200)
+            data = json.loads(resp.read().decode("utf-8"))
+            self.assertTrue(data["ok"])
+            ids = {p["id"] for p in data["patterns"]}
+            self.assertIn("adhd_tldr", ids)
+            self.assertIn("extract_wisdom", ids)
+
+        body = json.dumps({
+            "url": "https://example.com/article",
+            "title": "Messy Notes",
+            "selection": "Lots of random thoughts",
+            "pattern_id": "adhd_tldr",
+            "mode": "send_to_chat",
+        }).encode("utf-8")
+        post_req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/extension/ingest",
+            data=body,
+            method="POST",
+            headers={"Content-Type": "application/json", "Origin": ext_origin},
+        )
+        with patch.object(js, "_upsert_studio_session"):
+            with urllib.request.urlopen(post_req, timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                pdata = json.loads(resp.read().decode("utf-8"))
+                self.assertIn("[Pattern: adhd_tldr]", pdata["prompt"])
+
+        bad_body = json.dumps({"pattern_id": "../secret", "prompt": "hi"}).encode("utf-8")
+        bad_req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/extension/ingest",
+            data=bad_body,
+            method="POST",
+            headers={"Content-Type": "application/json", "Origin": ext_origin},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(bad_req, timeout=5)
+        self.assertEqual(ctx.exception.code, 400)
+
 
 if __name__ == "__main__":
     unittest.main()

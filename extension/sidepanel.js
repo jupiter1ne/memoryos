@@ -22,6 +22,7 @@ async function probeEndpoint(preferred) {
         await chrome.storage.local.set({ jupiterBaseUrl: base });
         pill.textContent = `Online · ${base.split(":").pop()}`;
         pill.className = "pill online";
+        loadPatterns(base);
         return base;
       }
     } catch (_e) {
@@ -65,6 +66,43 @@ function applyContext(ctx) {
   $("ctx-selection").value = lines.join("\n");
 }
 
+async function loadPatterns(base) {
+  const sel = $("pattern-select");
+  const chips = $("pattern-chips");
+  if (!sel) return;
+  try {
+    const res = await fetch(`${base}/api/patterns/list`, { method: "GET" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const patterns = Array.isArray(data.patterns) ? data.patterns : [];
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">None (Direct Prompt)</option>`;
+    patterns.forEach((p) => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = `${p.label} (${p.id})`;
+      sel.appendChild(opt);
+    });
+    if (prev && patterns.some((p) => p.id === prev)) sel.value = prev;
+    if (chips && patterns.length) {
+      chips.querySelectorAll(".dyn-pattern").forEach((el) => el.remove());
+      patterns.slice(0, 6).forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "preset-btn dyn-pattern";
+        b.textContent = p.label;
+        b.title = p.preview || p.id;
+        b.addEventListener("click", () => {
+          sel.value = p.id;
+          sendToStudio("ask");
+        });
+        chips.appendChild(b);
+      });
+    }
+  } catch (_e) {
+    // Ignore if offline
+  }
+}
+
 async function sendToStudio(mode = "ask") {
   const out = $("resp-out");
   const meta = $("resp-meta");
@@ -86,6 +124,7 @@ async function sendToStudio(mode = "ask") {
         title: $("ctx-title").value.trim(),
         selection: $("ctx-selection").value.trim(),
         media_meta: currentContext.media_meta,
+        pattern_id: $("pattern-select") ? $("pattern-select").value : "",
         prompt: $("user-prompt").value.trim(),
         mode
       })

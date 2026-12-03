@@ -110,8 +110,11 @@
   </div>
 
   <div class="card">
-    <div class="label">Quick Workflows</div>
-    <div class="presets">
+    <div class="label">Fabric-Compatible Patterns</div>
+    <select id="pattern-select" style="margin-bottom:8px;">
+      <option value="">None (Direct Prompt)</option>
+    </select>
+    <div class="presets" id="pattern-chips">
       <button class="preset-btn" data-mode="summarize" data-prompt="Summarize this page or selection in 5 concise bullet points.">Summarize</button>
       <button class="preset-btn" data-mode="extract_media" data-prompt="Extract artist, track/video title, key themes, and links mentioned.">Track / Media Info</button>
       <button class="preset-btn" data-mode="ask" data-prompt="Explain this clearly in plain English without fluff.">Explain Simply</button>

@@ -2827,6 +2827,10 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                 self._handle_media_stream()
                 return
 
+            if route == "/api/patterns/list":
+                self._handle_patterns_list()
+                return
+
             self._send_json({"error": "Not found"}, status=404)
         except Exception:
             self._send_json({"error": "Internal server error"}, status=500)
@@ -3604,6 +3608,55 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         mime = _MEDIA_MIME_TYPES.get(safe_path.suffix.lower(), "application/octet-stream")
         self._serve_range_file(safe_path, mime)
 
+    def _pattern_roots(self) -> List[Path]:
+        return [
+            (REPO_ROOT / "memory" / "patterns").resolve(),
+            (REPO_ROOT / "memory" / "workflows_fabric" / "patterns").resolve(),
+        ]
+
+    def _load_patterns_map(self) -> Dict[str, Dict[str, str]]:
+        """Discover Fabric-compatible <pattern>/system.md workflows safely under memory/."""
+        patterns: Dict[str, Dict[str, str]] = {}
+        for root in self._pattern_roots():
+            if not root.is_dir():
+                continue
+            try:
+                entries = sorted(root.iterdir(), key=lambda p: p.name.lower())
+            except OSError:
+                continue
+            for entry in entries:
+                if entry.is_symlink() or not entry.is_dir():
+                    continue
+                pid = entry.name.strip()
+                if not re.match(r"^[A-Za-z0-9_.-]{1,64}$", pid) or pid in patterns:
+                    continue
+                sys_file = (entry / "system.md").resolve()
+                if not sys_file.is_relative_to(root) or sys_file.is_symlink() or not sys_file.is_file():
+                    continue
+                try:
+                    raw_text = sys_file.read_text(encoding="utf-8", errors="replace")[:8192].strip()
+                except OSError:
+                    continue
+                if not raw_text:
+                    continue
+                label = pid.replace("_", " ").replace("-", " ").title()
+                preview = next((ln.lstrip("# ").strip() for ln in raw_text.splitlines() if ln.strip() and not ln.strip().startswith("#")), "")[:140]
+                patterns[pid] = {
+                    "id": pid,
+                    "label": label,
+                    "source": root.parent.name,
+                    "preview": preview,
+                    "system": raw_text,
+                }
+                if len(patterns) >= 100:
+                    return patterns
+        return patterns
+
+    def _handle_patterns_list(self) -> None:
+        pmap = self._load_patterns_map()
+        items = [{k: v for k, v in p.items() if k != "system"} for p in pmap.values()]
+        self._send_json({"ok": True, "patterns": items, "count": len(items)})
+
     def _handle_extension_ingest(self, body: Dict[str, Any]) -> None:
         """Accept page/selection/YouTube context from the Manifest V3 browser extension."""
         url = str(body.get("url") or "").strip()[:1000]
@@ -3611,9 +3664,18 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         selection = str(body.get("selection") or "").strip()[:12000]
         user_prompt = str(body.get("prompt") or "").strip()[:4000]
         mode = str(body.get("mode") or "ask").strip().lower()
+        pattern_id = str(body.get("pattern_id") or "").strip()
         target = str(body.get("target") or "auto:d3").strip() or "auto:d3"
         media_meta = body.get("media_meta") if isinstance(body.get("media_meta"), dict) else {}
         m_title = str(media_meta.get("video_title") or "").strip()[:300]
+
+        pattern_system = ""
+        if pattern_id:
+            pmap = self._load_patterns_map()
+            if pattern_id not in pmap:
+                self._send_json({"error": f"Unknown pattern_id: {pattern_id}"}, status=400)
+                return
+            pattern_system = pmap[pattern_id]["system"]
 
         context_lines: List[str] = []
         if title:
@@ -3632,7 +3694,7 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         if selection:
             context_lines.append(f"Selected Content:\n{selection}")
 
-        if not context_lines and not user_prompt:
+        if not context_lines and not user_prompt and not pattern_system:
             self._send_json({"error": "Provide a prompt, selection, or page URL"}, status=400)
             return
 
@@ -3641,11 +3703,15 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         elif mode == "extract_media" and not user_prompt:
             user_prompt = "Extract the track, artist, or key media details and suggest relevant next actions."
         elif not user_prompt:
-            user_prompt = "Analyze this browser context and give a concise, helpful response."
+            user_prompt = f"Apply the '{pattern_id}' pattern to this browser context." if pattern_id else "Analyze this browser context and give a concise, helpful response."
 
-        formatted_prompt = user_prompt
+        sections: List[str] = []
+        if pattern_system:
+            sections.append(f"[Pattern: {pattern_id}]\n{pattern_system}")
         if context_lines:
-            formatted_prompt = "[Browser Extension Context]\n" + "\n".join(context_lines) + "\n\n[Request]\n" + user_prompt
+            sections.append("[Browser Extension Context]\n" + "\n".join(context_lines))
+        sections.append("[Request]\n" + user_prompt)
+        formatted_prompt = "\n\n".join(sections)
 
         if mode == "send_to_chat":
             sid = f"ext-{uuid.uuid4().hex[:10]}"
