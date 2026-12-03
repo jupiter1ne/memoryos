@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Jupiter Studio — Local AI Companion",
+  "version": "1.0.0",
+  "description": "Replace cloud Copilot sidebars: send highlighted text, pages, or YouTube/music context straight to your local Jupiter Studio.",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "sidebar_action": {
+    "default_title": "Jupiter Studio",
+    "default_panel": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Jupiter Studio Companion",
+    "default_popup": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jupiter-studio-companion@jupiter1ne.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

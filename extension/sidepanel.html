@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jupiter Studio Companion</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d14;
+      --card: #121622;
+      --border: rgba(255,255,255,0.1);
+      --text: #eef2ff;
+      --muted: #9aa4bf;
+      --accent: #58a6ff;
+      --ok: #3fb950;
+      --err: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 13px;
+    }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .brand { font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .pill.online { color: var(--ok); border-color: rgba(63,185,80,0.4); }
+    .pill.offline { color: var(--err); border-color: rgba(248,81,73,0.4); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    input, textarea, select {
+      width: 100%;
+      background: #090b10;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    textarea { resize: vertical; min-height: 68px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #1a2133;
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    button.primary { background: #1f6feb; border-color: #388bfd; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .preset-btn { font-size: 11px; padding: 4px 8px; background: #141926; font-weight: 500; }
+    .output {
+      white-space: pre-wrap;
+      font-size: 12.5px;
+      line-height: 1.45;
+      max-height: 280px;
+      overflow-y: auto;
+      color: #dbe4ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">Jupiter Studio</div>
+    <span class="pill" id="conn-pill">Probing...</span>
+  </div>
+
+  <div class="card">
+    <div class="label">Local Endpoint</div>
+    <div class="row">
+      <select id="port-select" style="flex:1;">
+        <option value="http://127.0.0.1:7860">http://127.0.0.1:7860 (Default)</option>
+        <option value="http://127.0.0.1:7861">http://127.0.0.1:7861 (Vulkan / Alt)</option>
+      </select>
+      <button id="btn-probe">Check</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Page &amp; Media Context</div>
+    <div class="row" style="margin-bottom:8px;">
+      <button id="btn-grab">Grab Page / Selection</button>
+      <button id="btn-send-chat">Open in Studio Chat</button>
+    </div>
+    <input id="ctx-title" type="text" placeholder="Page or video title..." style="margin-bottom:6px;" />
+    <textarea id="ctx-selection" placeholder="Highlighted text or YouTube/music details..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="label">Quick Workflows</div>
+    <div class="presets">
+      <button class="preset-btn" data-mode="summarize" data-prompt="Summarize this page or selection in 5 concise bullet points.">Summarize</button>
+      <button class="preset-btn" data-mode="extract_media" data-prompt="Extract artist, track/video title, key themes, and links mentioned.">Track / Media Info</button>
+      <button class="preset-btn" data-mode="ask" data-prompt="Explain this clearly in plain English without fluff.">Explain Simply</button>
+      <button class="preset-btn" data-mode="ask" data-prompt="Draft a concise, polite reply based on this context.">Draft Reply</button>
+    </div>
+    <textarea id="user-prompt" placeholder="Ask Jupiter Studio anything about this page..."></textarea>
+    <div class="row" style="margin-top:8px; justify-content:space-between;">
+      <button class="primary" id="btn-ask" style="flex:1;">Run in Local Jupiter Studio</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label" id="resp-meta">Response</div>
+    <div class="output" id="resp-out">Ready. Click "Grab Page / Selection" or highlight text on any site.</div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -189,13 +189,36 @@ def _bind_host_error(host: str, unsafe_lan: bool) -> Optional[str]:
     )
 
 
+_EXTENSION_ORIGIN_RE = re.compile(
+    r"^(?:chrome-extension://[a-p]{32}|moz-extension://[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+    re.IGNORECASE,
+)
+
+_MEDIA_MIME_TYPES: Dict[str, str] = {
+    ".mp3": "audio/mpeg",
+    ".flac": "audio/flac",
+    ".wav": "audio/wav",
+    ".ogg": "audio/ogg",
+    ".m4a": "audio/mp4",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+}
+
+
+def _is_extension_origin(origin: str) -> bool:
+    """Return True if origin is a strictly formatted Chrome/Edge or Firefox extension origin."""
+    return bool(origin and _EXTENSION_ORIGIN_RE.match(origin.strip()))
+
+
 def _is_allowed_origin(origin: str) -> bool:
-    """Allow CORS only from local loopback origins to prevent cross-site exfiltration."""
+    """Allow CORS from local loopback origins and validated local browser extensions."""
     if not origin:
         return True
     cleaned = origin.strip()
     if any(ch.isspace() for ch in cleaned):
         return False
+    if _is_extension_origin(cleaned):
+        return True
     try:
         parsed = urllib.parse.urlsplit(cleaned)
     except ValueError:
@@ -2110,11 +2133,12 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         if not self._enforce_host():
             return False
         origin = self._get_header("Origin").strip()
+        is_ext = self._is_loopback_bound() and _is_extension_origin(origin)
         if origin and not self._origin_matches_host(origin):
             self._send_json({"error": "Cross-origin requests are forbidden"}, status=403)
             return False
         sec_fetch_site = self._get_header("Sec-Fetch-Site").strip().lower()
-        if sec_fetch_site == "cross-site":
+        if sec_fetch_site == "cross-site" and not is_ext:
             self._send_json({"error": "Cross-site API requests are forbidden"}, status=403)
             return False
         if not origin:
@@ -2795,6 +2819,14 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                 })
                 return
 
+            if route == "/api/media/list":
+                self._handle_media_list()
+                return
+
+            if route == "/api/media/stream":
+                self._handle_media_stream()
+                return
+
             self._send_json({"error": "Not found"}, status=404)
         except Exception:
             self._send_json({"error": "Internal server error"}, status=500)
@@ -2810,6 +2842,10 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
 
         if route == "/api/chat/stream":
             self._handle_chat_stream(body)
+            return
+
+        if route == "/api/extension/ingest":
+            self._handle_extension_ingest(body)
             return
 
         if route == "/v1/chat/completions":
@@ -3446,7 +3482,10 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         if not safe_path.is_file():
             self._send_json({"error": "Video file not found"}, status=404)
             return
+        self._serve_range_file(safe_path, "video/mp4")
 
+    def _serve_range_file(self, safe_path: Path, content_type: str) -> None:
+        """Serve a validated local file with HTTP Range / 206 Partial Content support."""
         total_size = int(safe_path.stat().st_size)
         range_hdr = self._get_header("Range").strip()
         start = 0
@@ -3479,7 +3518,7 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
 
         content_len = max(0, end - start + 1) if total_size > 0 else 0
         self.send_response(HTTPStatus.PARTIAL_CONTENT if partial else HTTPStatus.OK)
-        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Content-Type", content_type)
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(content_len))
         if partial:
@@ -3499,6 +3538,132 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                 if not self._write_bytes(chunk):
                     break
                 remaining -= len(chunk)
+
+    def _media_allowed_roots(self) -> List[Path]:
+        return [
+            (REPO_ROOT / "memory" / "media").resolve(),
+            (REPO_ROOT / "memory" / "wayback").resolve(),
+        ]
+
+    def _resolve_safe_media_path(self, rel_path: str) -> Optional[Path]:
+        cleaned = str(rel_path or "").strip().lstrip("/\\")
+        if not cleaned or "\x00" in cleaned:
+            return None
+        candidate = (REPO_ROOT / cleaned).resolve()
+        if candidate.suffix.lower() not in _MEDIA_MIME_TYPES:
+            return None
+        for root in self._media_allowed_roots():
+            if candidate == root or candidate.is_relative_to(root):
+                if candidate.is_file() and not candidate.is_symlink():
+                    return candidate
+        return None
+
+    def _handle_media_list(self) -> None:
+        items: List[Dict[str, Any]] = []
+        repo_resolved = REPO_ROOT.resolve()
+        for root in self._media_allowed_roots():
+            if not root.is_dir():
+                continue
+            for dirpath, _dirnames, filenames in os.walk(root):
+                cur_dir = Path(dirpath).resolve()
+                if not cur_dir.is_relative_to(root):
+                    continue
+                for fname in sorted(filenames):
+                    fpath = cur_dir / fname
+                    ext = fpath.suffix.lower()
+                    if ext not in _MEDIA_MIME_TYPES or fpath.is_symlink() or not fpath.is_file():
+                        continue
+                    try:
+                        rel = fpath.relative_to(repo_resolved).as_posix()
+                        size = int(fpath.stat().st_size)
+                    except (ValueError, OSError):
+                        continue
+                    mime = _MEDIA_MIME_TYPES[ext]
+                    items.append({
+                        "name": fname,
+                        "path": rel,
+                        "ext": ext,
+                        "mime": mime,
+                        "kind": "video" if mime.startswith("video/") else "audio",
+                        "size_bytes": size,
+                        "stream_url": f"/api/media/stream?path={urllib.parse.quote(rel)}",
+                    })
+                    if len(items) >= 200:
+                        break
+                if len(items) >= 200:
+                    break
+        self._send_json({"ok": True, "items": items, "count": len(items)})
+
+    def _handle_media_stream(self) -> None:
+        qs = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path or "/").query)
+        rel_path = urllib.parse.unquote(str((qs.get("path") or [""])[0] or ""))
+        safe_path = self._resolve_safe_media_path(rel_path)
+        if safe_path is None:
+            self._send_json({"error": "Invalid or unavailable media path"}, status=404)
+            return
+        mime = _MEDIA_MIME_TYPES.get(safe_path.suffix.lower(), "application/octet-stream")
+        self._serve_range_file(safe_path, mime)
+
+    def _handle_extension_ingest(self, body: Dict[str, Any]) -> None:
+        """Accept page/selection/YouTube context from the Manifest V3 browser extension."""
+        url = str(body.get("url") or "").strip()[:1000]
+        title = str(body.get("title") or "").strip()[:300]
+        selection = str(body.get("selection") or "").strip()[:12000]
+        user_prompt = str(body.get("prompt") or "").strip()[:4000]
+        mode = str(body.get("mode") or "ask").strip().lower()
+        target = str(body.get("target") or "auto:d3").strip() or "auto:d3"
+        media_meta = body.get("media_meta") if isinstance(body.get("media_meta"), dict) else {}
+        m_title = str(media_meta.get("video_title") or "").strip()[:300]
+
+        context_lines: List[str] = []
+        if title:
+            context_lines.append(f"Page Title: {title}")
+        if url:
+            context_lines.append(f"Page URL: {url}")
+        if media_meta:
+            m_channel = str(media_meta.get("channel") or "").strip()[:200]
+            m_time = str(media_meta.get("timestamp") or "").strip()[:64]
+            if m_title:
+                context_lines.append(f"Media Title: {m_title}")
+            if m_channel:
+                context_lines.append(f"Channel / Artist: {m_channel}")
+            if m_time:
+                context_lines.append(f"Timestamp: {m_time}")
+        if selection:
+            context_lines.append(f"Selected Content:\n{selection}")
+
+        if not context_lines and not user_prompt:
+            self._send_json({"error": "Provide a prompt, selection, or page URL"}, status=400)
+            return
+
+        if mode == "summarize" and not user_prompt:
+            user_prompt = "Summarize this cleanly in 5 concise bullet points and highlight any key takeaways."
+        elif mode == "extract_media" and not user_prompt:
+            user_prompt = "Extract the track, artist, or key media details and suggest relevant next actions."
+        elif not user_prompt:
+            user_prompt = "Analyze this browser context and give a concise, helpful response."
+
+        formatted_prompt = user_prompt
+        if context_lines:
+            formatted_prompt = "[Browser Extension Context]\n" + "\n".join(context_lines) + "\n\n[Request]\n" + user_prompt
+
+        if mode == "send_to_chat":
+            sid = f"ext-{uuid.uuid4().hex[:10]}"
+            session_title = (title or m_title if media_meta else title) or "Browser Clip"
+            _upsert_studio_session(
+                sid,
+                title=session_title[:80],
+                target=target,
+                messages=[{"role": "user", "content": formatted_prompt}],
+            )
+            self._send_json({"ok": True, "session_id": sid, "prompt": formatted_prompt})
+            return
+
+        self._handle_chat_sync({
+            "prompt": formatted_prompt,
+            "target": target,
+            "session_id": body.get("session_id"),
+        })
 
     def _handle_video_analyze(self, body: Dict[str, Any]) -> None:
         cv = _get_cloud_video()

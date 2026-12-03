@@ -2666,6 +2666,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
           <button class="theme-btn" id="stage-btn-ops" onclick="switchStageView('ops')">Chat</button>
           <button class="theme-btn" id="stage-btn-vault" onclick="switchStageView('vault')">Carbon Vault</button>
           <button class="theme-btn" id="stage-btn-wayback" onclick="switchStageView('wayback')">Wayback</button>
+          <button class="theme-btn" id="stage-btn-media" onclick="switchStageView('media')">Media Player</button>
           <button class="theme-btn" id="stage-btn-video" onclick="switchStageView('video')">Cloud Video</button>
           <button class="theme-btn" id="stage-btn-hf" onclick="switchStageView('hf')" style="display:none;">HF Models</button>
         </div>
@@ -3583,6 +3584,77 @@ STUDIO_HTML = r"""<!DOCTYPE html>
       </div>
     </div>
 
+    <div class="control-centre-stage" id="media-player-stage" style="display:none;">
+      <div class="cc-card">
+        <div class="cc-card-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="cc-title" style="font-size:13px; color:var(--text);">Jupiter Media Player &middot; Local Audio &amp; Video</span>
+            <span class="branch-pill" id="mp-queue-count">0 Tracks</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <label class="btn-mini" style="cursor:pointer; display:inline-flex; align-items:center;">
+              + Add Files
+              <input id="mp-file-input" type="file" multiple accept=".mp3,.flac,.wav,.mp4,.webm,.ogg,.m4a,audio/*,video/*" style="display:none;" onchange="mpAddLocalFiles(this.files)" />
+            </label>
+            <button class="btn-mini" onclick="mpLoadVaultMedia()">Load Vault Media</button>
+            <button class="btn-mini" onclick="mpClearQueue()">Clear Queue</button>
+          </div>
+        </div>
+
+        <div id="mp-drop-zone" style="border:1px dashed var(--border); border-radius:8px; padding:14px; text-align:center; background:var(--code-bg); margin-bottom:10px; transition:border-color 0.15s ease;">
+          <div style="font-size:12px; color:var(--text-soft); margin-bottom:4px;">Drop MP3, FLAC, WAV, MP4, WebM, OGG, or M4A files here &mdash; plays 100% locally with zero upload.</div>
+          <div id="mp-now-playing" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);">Ready &middot; Select or drop a track</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:minmax(260px, 1.3fr) minmax(240px, 1fr); gap:12px; align-items:start;">
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#08090d; min-height:200px; display:flex; align-items:center; justify-content:center;">
+              <video id="mp-video-el" playsinline style="width:100%; max-height:320px; display:none; background:#000;"></video>
+              <canvas id="mp-visualizer" width="520" height="180" style="width:100%; height:180px; display:block;"></canvas>
+              <audio id="mp-audio-el" crossorigin="anonymous" style="display:none;"></audio>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="mp-time-cur" style="font-family:var(--font-mono); font-size:11px; color:var(--muted); min-width:38px;">0:00</span>
+              <input id="mp-seek" type="range" min="0" max="100" value="0" step="0.1" oninput="mpSeekTo(this.value)" style="flex:1; accent-color:var(--accent);" />
+              <span id="mp-time-dur" style="font-family:var(--font-mono); font-size:11px; color:var(--muted); min-width:38px; text-align:right;">0:00</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button class="btn-mini" onclick="mpPrevTrack()" title="Previous">Prev</button>
+                <button class="btn-send" id="mp-play-btn" onclick="mpTogglePlay()" style="height:28px; min-width:64px;">Play</button>
+                <button class="btn-mini" onclick="mpNextTrack()" title="Next">Next</button>
+                <button class="btn-mini" id="mp-shuffle-btn" onclick="mpToggleShuffle()" title="Shuffle">Shuffle: Off</button>
+                <button class="btn-mini" id="mp-repeat-btn" onclick="mpToggleRepeat()" title="Repeat">Repeat: Off</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:11px; color:var(--muted);">Vol</span>
+                <input id="mp-vol" type="range" min="0" max="1" step="0.02" value="0.85" oninput="mpSetVolume(this.value)" style="width:88px; accent-color:var(--accent);" />
+              </div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border); border-radius:8px; background:var(--code-bg); max-height:360px; overflow-y:auto;">
+            <div style="padding:8px 10px; border-bottom:1px solid var(--border); font-family:var(--font-mono); font-size:11px; color:var(--muted);">PLAYLIST QUEUE</div>
+            <div id="mp-queue-list" style="display:flex; flex-direction:column;">
+              <div style="padding:12px; font-size:11.5px; color:var(--muted);">Queue is empty. Add local audio/video files or click Load Vault Media.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mini-player-bar" style="display:none; position:fixed; right:18px; bottom:18px; z-index:900; align-items:center; gap:10px; padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--panel-bg, rgba(16,18,24,0.94)); backdrop-filter:blur(12px); box-shadow:0 8px 28px rgba(0,0,0,0.45); max-width:360px;">
+      <button class="btn-mini" onclick="mpPrevTrack()" title="Previous">&lt;&lt;</button>
+      <button class="btn-send" id="mp-mini-play-btn" onclick="mpTogglePlay()" style="height:24px; padding:0 10px; font-size:11px;">Play</button>
+      <button class="btn-mini" onclick="mpNextTrack()" title="Next">&gt;&gt;</button>
+      <div onclick="switchStageView('media')" style="cursor:pointer; min-width:0; flex:1;" title="Open Media Player">
+        <div id="mp-mini-title" style="font-size:11.5px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">No track</div>
+        <div id="mp-mini-time" style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">0:00 / 0:00</div>
+      </div>
+    </div>
+
     <section class="thread-wrap" id="chat-log">
       <div class="thread-inner" id="thread-inner">
         <div class="empty-state" id="empty-state">
@@ -4011,10 +4083,11 @@ let currentVideoBlobUrl = null;
 let activeHfTask = "8gb-gguf";
 
 function switchStageView(view) {
-  activeStageView = view === "control" ? "control" : (view === "vault" ? "vault" : (view === "wayback" ? "wayback" : (view === "video" ? "video" : (view === "hf" ? "hf" : "ops"))));
+  activeStageView = view === "control" ? "control" : (view === "vault" ? "vault" : (view === "wayback" ? "wayback" : (view === "media" ? "media" : (view === "video" ? "video" : (view === "hf" ? "hf" : "ops")))));
   const isOps = activeStageView === "ops";
   const isVault = activeStageView === "vault";
   const isWayback = activeStageView === "wayback";
+  const isMedia = activeStageView === "media";
   const isVideo = activeStageView === "video";
   const isHf = activeStageView === "hf";
   const isCC = activeStageView === "control";
@@ -4022,6 +4095,7 @@ function switchStageView(view) {
   const compEl = document.getElementById("composer-region");
   const vaultEl = document.getElementById("carbon-vault-stage");
   const wbEl = document.getElementById("wayback-stage");
+  const mpEl = document.getElementById("media-player-stage");
   const vidEl = document.getElementById("cloud-video-stage");
   const hfEl = document.getElementById("hf-hub-stage");
   const ccEl = document.getElementById("control-centre-stage");
@@ -4029,12 +4103,14 @@ function switchStageView(view) {
   if (compEl) compEl.style.display = isOps ? "block" : "none";
   if (vaultEl) vaultEl.style.display = isVault ? "flex" : "none";
   if (wbEl) wbEl.style.display = isWayback ? "flex" : "none";
+  if (mpEl) mpEl.style.display = isMedia ? "flex" : "none";
   if (vidEl) vidEl.style.display = isVideo ? "flex" : "none";
   if (hfEl) hfEl.style.display = isHf ? "flex" : "none";
   if (ccEl) ccEl.style.display = isCC ? "flex" : "none";
   document.getElementById("stage-btn-ops")?.classList.toggle("active", isOps);
   document.getElementById("stage-btn-vault")?.classList.toggle("active", isVault);
   document.getElementById("stage-btn-wayback")?.classList.toggle("active", isWayback);
+  document.getElementById("stage-btn-media")?.classList.toggle("active", isMedia);
   document.getElementById("stage-btn-video")?.classList.toggle("active", isVideo);
   document.getElementById("stage-btn-hf")?.classList.toggle("active", isHf);
   document.getElementById("stage-btn-cc")?.classList.toggle("active", isCC);
@@ -4046,8 +4122,304 @@ function switchStageView(view) {
   }
   if (isVault) loadCarbonVault();
   if (isWayback) loadWaybackStage();
+  if (isMedia) initMediaPlayerStage();
   if (isVideo) loadCloudVideoStage();
   if (isHf) loadHfHubStage();
+  mpUpdateMiniPlayerVisibility();
+}
+
+const mpState = {
+  queue: [],
+  index: -1,
+  shuffle: false,
+  repeat: false,
+  initialized: false,
+  audioCtx: null,
+  analyser: null,
+  rafId: null,
+};
+
+function mpFmtTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function mpActiveMediaEl() {
+  const cur = mpState.queue[mpState.index];
+  if (cur && cur.kind === "video") return document.getElementById("mp-video-el");
+  return document.getElementById("mp-audio-el");
+}
+
+function mpUpdateMiniPlayerVisibility() {
+  const bar = document.getElementById("mini-player-bar");
+  if (!bar) return;
+  const hasTrack = mpState.index >= 0 && mpState.index < mpState.queue.length;
+  bar.style.display = hasTrack && activeStageView !== "media" ? "flex" : "none";
+}
+
+function mpEnsureVisualizer(mediaEl) {
+  const canvas = document.getElementById("mp-visualizer");
+  if (!canvas || !mediaEl) return;
+  try {
+    if (!mpState.audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      mpState.audioCtx = new AC();
+      mpState.analyser = mpState.audioCtx.createAnalyser();
+      mpState.analyser.fftSize = 64;
+      const audioEl = document.getElementById("mp-audio-el");
+      if (audioEl) {
+        const src = mpState.audioCtx.createMediaElementSource(audioEl);
+        src.connect(mpState.analyser);
+        mpState.analyser.connect(mpState.audioCtx.destination);
+      }
+    }
+    if (mpState.audioCtx.state === "suspended") mpState.audioCtx.resume().catch(() => {});
+  } catch (_e) {
+    return;
+  }
+  if (mpState.rafId) return;
+  const ctx = canvas.getContext("2d");
+  const draw = () => {
+    mpState.rafId = requestAnimationFrame(draw);
+    if (!ctx || !mpState.analyser) return;
+    const data = new Uint8Array(mpState.analyser.frequencyBinCount);
+    mpState.analyser.getByteFrequencyData(data);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const barW = Math.max(4, Math.floor(canvas.width / data.length) - 3);
+    for (let i = 0; i < data.length; i++) {
+      const h = Math.max(4, (data[i] / 255) * (canvas.height - 16));
+      ctx.fillStyle = `hsl(${195 + i * 3}, 85%, 60%)`;
+      ctx.fillRect(i * (barW + 3) + 6, canvas.height - h - 6, barW, h);
+    }
+  };
+  draw();
+}
+
+function initMediaPlayerStage() {
+  if (mpState.initialized) return;
+  mpState.initialized = true;
+  const drop = document.getElementById("mp-drop-zone");
+  if (drop) {
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.style.borderColor = "var(--accent)"; });
+    drop.addEventListener("dragleave", () => { drop.style.borderColor = "var(--border)"; });
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.style.borderColor = "var(--border)";
+      if (e.dataTransfer && e.dataTransfer.files) mpAddLocalFiles(e.dataTransfer.files);
+    });
+  }
+  ["mp-audio-el", "mp-video-el"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.volume = 0.85;
+    el.addEventListener("timeupdate", () => {
+      if (el !== mpActiveMediaEl()) return;
+      const cur = el.currentTime || 0;
+      const dur = el.duration || 0;
+      const pct = dur > 0 ? (cur / dur) * 100 : 0;
+      const seek = document.getElementById("mp-seek");
+      if (seek) seek.value = String(pct);
+      const tCur = document.getElementById("mp-time-cur");
+      const tDur = document.getElementById("mp-time-dur");
+      const mTime = document.getElementById("mp-mini-time");
+      if (tCur) tCur.textContent = mpFmtTime(cur);
+      if (tDur) tDur.textContent = mpFmtTime(dur);
+      if (mTime) mTime.textContent = `${mpFmtTime(cur)} / ${mpFmtTime(dur)}`;
+    });
+    el.addEventListener("ended", () => {
+      if (el !== mpActiveMediaEl()) return;
+      if (mpState.repeat) {
+        el.currentTime = 0;
+        el.play().catch(() => {});
+      } else {
+        mpNextTrack();
+      }
+    });
+    el.addEventListener("play", () => mpSyncPlayButtons(true));
+    el.addEventListener("pause", () => mpSyncPlayButtons(false));
+  });
+}
+
+function mpSyncPlayButtons(playing) {
+  const lbl = playing ? "Pause" : "Play";
+  const b1 = document.getElementById("mp-play-btn");
+  const b2 = document.getElementById("mp-mini-play-btn");
+  if (b1) b1.textContent = lbl;
+  if (b2) b2.textContent = lbl;
+}
+
+function mpRenderQueue() {
+  const list = document.getElementById("mp-queue-list");
+  const count = document.getElementById("mp-queue-count");
+  if (count) count.textContent = `${mpState.queue.length} Track${mpState.queue.length === 1 ? "" : "s"}`;
+  if (!list) return;
+  if (!mpState.queue.length) {
+    list.innerHTML = `<div style="padding:12px; font-size:11.5px; color:var(--muted);">Queue is empty. Add local audio/video files or click Load Vault Media.</div>`;
+    return;
+  }
+  list.innerHTML = mpState.queue.map((t, i) => {
+    const active = i === mpState.index;
+    return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-bottom:1px solid var(--border); background:${active ? "rgba(88,166,255,0.12)" : "transparent"};">
+      <button onclick="mpPlayIndex(${i})" style="all:unset; cursor:pointer; flex:1; min-width:0; font-size:12px; color:${active ? "var(--accent)" : "var(--text)"}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        ${active ? "&gt; " : ""}${escapeHtml(t.name)} <span style="font-size:10px; color:var(--muted);">[${escapeHtml(t.kind.toUpperCase())}]</span>
+      </button>
+      <button class="btn-mini" onclick="mpRemoveTrack(${i})" title="Remove">x</button>
+    </div>`;
+  }).join("");
+}
+
+function mpAddLocalFiles(fileList) {
+  initMediaPlayerStage();
+  const files = Array.from(fileList || []);
+  const wasEmpty = mpState.queue.length === 0;
+  for (const f of files) {
+    const isVid = (f.type || "").startsWith("video/") || /\.(mp4|webm)$/i.test(f.name);
+    mpState.queue.push({ name: f.name, url: URL.createObjectURL(f), kind: isVid ? "video" : "audio", objectUrl: true });
+  }
+  mpRenderQueue();
+  if (wasEmpty && mpState.queue.length > 0) mpPlayIndex(0);
+}
+
+async function mpLoadVaultMedia() {
+  initMediaPlayerStage();
+  try {
+    const res = await fetch("/api/media/list");
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    const wasEmpty = mpState.queue.length === 0;
+    items.forEach((it) => {
+      if (!mpState.queue.some((q) => q.url === it.stream_url)) {
+        mpState.queue.push({ name: it.name, url: it.stream_url, kind: it.kind || "audio", objectUrl: false });
+      }
+    });
+    mpRenderQueue();
+    if (wasEmpty && mpState.queue.length > 0) mpPlayIndex(0);
+    const np = document.getElementById("mp-now-playing");
+    if (np && !items.length) np.textContent = "No audio/video files found in memory/media or memory/wayback — drop local files above.";
+  } catch (err) {
+    const np = document.getElementById("mp-now-playing");
+    if (np) np.textContent = `Vault media load failed: ${err.message || err}`;
+  }
+}
+
+function mpPlayIndex(idx) {
+  if (idx < 0 || idx >= mpState.queue.length) return;
+  initMediaPlayerStage();
+  const audioEl = document.getElementById("mp-audio-el");
+  const videoEl = document.getElementById("mp-video-el");
+  const vizEl = document.getElementById("mp-visualizer");
+  if (audioEl) audioEl.pause();
+  if (videoEl) videoEl.pause();
+
+  mpState.index = idx;
+  const track = mpState.queue[idx];
+  const isVid = track.kind === "video";
+  if (videoEl) videoEl.style.display = isVid ? "block" : "none";
+  if (vizEl) vizEl.style.display = isVid ? "none" : "block";
+
+  const activeEl = isVid ? videoEl : audioEl;
+  if (activeEl) {
+    activeEl.src = track.url;
+    activeEl.play().catch(() => {});
+    if (!isVid) mpEnsureVisualizer(activeEl);
+  }
+  const np = document.getElementById("mp-now-playing");
+  const mTitle = document.getElementById("mp-mini-title");
+  if (np) np.textContent = `Playing: ${track.name}`;
+  if (mTitle) mTitle.textContent = track.name;
+  mpRenderQueue();
+  mpUpdateMiniPlayerVisibility();
+}
+
+function mpTogglePlay() {
+  if (mpState.index < 0 && mpState.queue.length > 0) {
+    mpPlayIndex(0);
+    return;
+  }
+  const el = mpActiveMediaEl();
+  if (!el || !el.src) return;
+  if (el.paused) {
+    el.play().catch(() => {});
+    if (el.id === "mp-audio-el") mpEnsureVisualizer(el);
+  } else {
+    el.pause();
+  }
+}
+
+function mpNextTrack() {
+  if (!mpState.queue.length) return;
+  if (mpState.shuffle && mpState.queue.length > 1) {
+    const next = Math.floor(Math.random() * mpState.queue.length);
+    mpPlayIndex(next);
+    return;
+  }
+  const nextIdx = (mpState.index + 1) % mpState.queue.length;
+  mpPlayIndex(nextIdx);
+}
+
+function mpPrevTrack() {
+  if (!mpState.queue.length) return;
+  const prevIdx = (mpState.index - 1 + mpState.queue.length) % mpState.queue.length;
+  mpPlayIndex(prevIdx);
+}
+
+function mpSeekTo(pct) {
+  const el = mpActiveMediaEl();
+  if (!el || !Number.isFinite(el.duration) || el.duration <= 0) return;
+  el.currentTime = (Number(pct) / 100) * el.duration;
+}
+
+function mpSetVolume(val) {
+  const v = Math.max(0, Math.min(1, Number(val)));
+  const a = document.getElementById("mp-audio-el");
+  const vid = document.getElementById("mp-video-el");
+  if (a) a.volume = v;
+  if (vid) vid.volume = v;
+}
+
+function mpToggleShuffle() {
+  mpState.shuffle = !mpState.shuffle;
+  const b = document.getElementById("mp-shuffle-btn");
+  if (b) b.textContent = `Shuffle: ${mpState.shuffle ? "On" : "Off"}`;
+}
+
+function mpToggleRepeat() {
+  mpState.repeat = !mpState.repeat;
+  const b = document.getElementById("mp-repeat-btn");
+  if (b) b.textContent = `Repeat: ${mpState.repeat ? "On" : "Off"}`;
+}
+
+function mpRemoveTrack(idx) {
+  const removed = mpState.queue.splice(idx, 1)[0];
+  if (removed && removed.objectUrl) URL.revokeObjectURL(removed.url);
+  if (mpState.index === idx) {
+    const el = mpActiveMediaEl();
+    if (el) el.pause();
+    mpState.index = mpState.queue.length ? Math.min(idx, mpState.queue.length - 1) : -1;
+    if (mpState.index >= 0) mpPlayIndex(mpState.index);
+  } else if (mpState.index > idx) {
+    mpState.index -= 1;
+  }
+  mpRenderQueue();
+  mpUpdateMiniPlayerVisibility();
+}
+
+function mpClearQueue() {
+  const a = document.getElementById("mp-audio-el");
+  const v = document.getElementById("mp-video-el");
+  if (a) { a.pause(); a.removeAttribute("src"); }
+  if (v) { v.pause(); v.removeAttribute("src"); }
+  mpState.queue.forEach((t) => { if (t.objectUrl) URL.revokeObjectURL(t.url); });
+  mpState.queue = [];
+  mpState.index = -1;
+  const np = document.getElementById("mp-now-playing");
+  if (np) np.textContent = "Ready · Select or drop a track";
+  mpSyncPlayButtons(false);
+  mpRenderQueue();
+  mpUpdateMiniPlayerVisibility();
 }
 
 let wbLastSnapshots = [];
@@ -7402,6 +7774,7 @@ function getPaletteEntries() {
   entries.push({ label: "View: Operations Console", group: "Stage", action: () => switchStageView("ops") });
   entries.push({ label: "View: Carbon Vault (Sovereign Proof Capsules, Ledger Gates & Zero-Trust Verifier)", group: "Stage", action: () => switchStageView("vault") });
   entries.push({ label: "View: Wayback Time Machine (Old Site Media & Info Recovery)", group: "Stage", action: () => switchStageView("wayback") });
+  entries.push({ label: "View: Media Player (Local Audio & Video · Persistent Mini-Player)", group: "Stage", action: () => switchStageView("media") });
   entries.push({ label: "Frank GitHub Issue Fixer & Public Glass Box Trust Receipts (.jtrust.json)", group: "Trust", action: () => { switchStageView("vault"); setTimeout(() => document.getElementById("if-issue-ref")?.focus(), 80); } });
   entries.push({ label: "Connect Zed / JetBrains IDEs via ACP (Agent Client Protocol)", group: "ACP", action: () => { switchStageView("control"); setTimeout(() => { const b = document.querySelector('#cc-connector-tabs button[data-conn=\"zed_acp\"]'); selectConnectorTab("zed_acp", b); }, 80); } });
   entries.push({ label: "View: Cloud Video Studio (Analyze & Generate · 0 MB VRAM)", group: "Stage", action: () => switchStageView("video") });
