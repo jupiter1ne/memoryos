@@ -4,7 +4,7 @@
 
 <h1 align="center">MemoryOS // Jupiter Studio</h1>
 
-<p align="center"><strong>See the model. See the cost. See the route.</strong><br />A local-first AI workstation for thoughtful, hardware-aware model orchestration.</p>
+<p align="center"><strong>Remembers your work. Routes your AI. Gets out of your way.</strong><br />Pick up a saved conversation and see the next step you left yourself.</p>
 
 <p align="center">
   <a href="https://github.com/jupiter1ne/memoryos/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jupiter1ne/memoryos/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
@@ -39,6 +39,16 @@ Open **http://127.0.0.1:7860**. Provider credentials are optional; add only the 
 
 The project includes experimental and evolving components. Check [docs/ROADMAP.md](docs/ROADMAP.md) for current scope, and run the verification commands yourself rather than relying on benchmark claims alone.
 
+## Why I built Jupiter Studio
+
+I’ve spent 25 years preserving music footage and broadcast history and sharing it for free through **RJMedia** and the archive sites that came before it. I built Jupiter Studio because, with ADHD, I know how much effort it can take to get back into a project after an interruption. You step away to make a brew, come back ten minutes later, and spend half your energy just working out what you were doing. Sometimes all you need is the conversation you were having, the files that mattered, and one line in your own words telling you what to do next.
+
+## Why I charge once
+
+Jupiter Studio’s packaged desktop release is £24 once, with updates included. I want people to buy it, keep it on their own machine, and come back to it whenever they need it. Optional cloud model usage is billed separately by the provider. The open-source core stays right here on GitHub. Revenue from the packaged release helps me keep building and testing independently (right now, everything is developed and tested on a single Ryzen 7 5800H + RTX 3070 laptop with no spare backup machine).
+
+— *Frank · RJMedia*
+
 ## Verify and explore
 
 ```bash
@@ -47,6 +57,7 @@ python3 -B verify.py          # full verification suite
 python3 -B verify.py --json   # machine-readable report
 ```
 
+- [MCP setup for Codex, Antigravity, VS Code & Claude](docs/specs/JUPITER_MCP_COMPATIBILITY.md)
 - [Architecture](ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 - [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md) · [Recorded baseline](docs/BENCHMARK_BASELINE.md)
 - [Security and data-flow notes](SECURITY.md) · [Contributing](CONTRIBUTING.md)

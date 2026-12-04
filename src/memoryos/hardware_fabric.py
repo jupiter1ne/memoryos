@@ -492,8 +492,15 @@ def inspect_wsl2_sidecar(wslconfig_path: Optional[Path] = None, probe_wsl_cli: b
     """Inspect host CPU topology, .wslconfig limits, and WSL2 co-processor state."""
     total_threads = os.cpu_count() or 1
     cfg_path = Path(wslconfig_path) if wslconfig_path is not None else _default_wslconfig_path()
-    cfg_exists = cfg_path.is_file()
-    parsed = parse_wslconfig(cfg_path.read_text(encoding="utf-8", errors="replace")) if cfg_exists else {
+    cfg_exists = False
+    raw_wslcfg = None
+    try:
+        if cfg_path.is_file():
+            raw_wslcfg = cfg_path.read_text(encoding="utf-8", errors="replace")
+            cfg_exists = True
+    except OSError:
+        cfg_exists = False
+    parsed = parse_wslconfig(raw_wslcfg) if (cfg_exists and raw_wslcfg is not None) else {
         "processors": None,
         "memory": None,
         "swap": None,

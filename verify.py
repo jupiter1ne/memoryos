@@ -52,6 +52,7 @@ CI_COMPILE_MODULES = [
     "src/memoryos/gateway_cache.py",
     "src/memoryos/local_context_bridge.py",
     "src/memoryos/mcp_stdio.py",
+    "src/memoryos/mcp_http.py",
     "src/memoryos/acp_stdio.py",
     "src/memoryos/trust_receipts.py",
     "src/memoryos/issue_fixer.py",
@@ -88,6 +89,8 @@ CI_TEST_MODULES = [
     "tests/test_audit_hardening.py",
     "tests/test_carbon_capsule.py",
     "tests/test_acp_stdio.py",
+    "tests/test_mcp_compatibility.py",
+    "tests/test_media_and_extension.py",
     "tests/test_issue_fixer_and_receipts.py",
     "tests/test_wayback_machine.py",
 ]

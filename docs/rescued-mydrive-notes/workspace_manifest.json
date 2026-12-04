@@ -1,0 +1,26 @@
+{
+  "version": "2.3.0",
+  "allowed_workspaces": [
+    "C:\\Users\\RJMed\\My Drive\\memoryos\\apps",
+    "C:\\Users\\RJMed\\My Drive\\memoryos\\src",
+    "C:\\Users\\RJMed\\My Drive\\memoryos\\tests",
+    "C:\\Users\\RJMed\\My Drive\\memoryos\\docs",
+    "C:\\Users\\RJMed\\My Drive\\memoryos\\scripts"
+  ],
+  "allowed_extensions": [
+    ".py",
+    ".md",
+    ".toml",
+    ".yaml"
+  ],
+  "ignored_dirs": [
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".idea",
+    ".vscode",
+    "tlb_hot_cache",
+    "__pycache__"
+  ],
+  "max_file_size_kb": 256
+}

@@ -124,8 +124,11 @@ class TestAuditHardening(unittest.TestCase):
     def test_connect_amd_devcloud_script_check_and_validation(self) -> None:
         script = REPO_ROOT / "scripts" / "connect_amd_devcloud.sh"
         self.assertTrue(script.is_file())
+        git_bash = Path(r"C:\Program Files\Git\bin\bash.exe")
+        bash_bin = str(git_bash) if (os.name == "nt" and git_bash.is_file()) else "bash"
+        rel_script = "scripts/connect_amd_devcloud.sh"
         res = subprocess.run(
-            ["bash", str(script), "--check"],
+            [bash_bin, rel_script, "--check"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
@@ -137,7 +140,7 @@ class TestAuditHardening(unittest.TestCase):
         self.assertIn("atl1", res.stdout)
 
         bad = subprocess.run(
-            ["bash", str(script), "--bad-flag"],
+            [bash_bin, rel_script, "--bad-flag"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
@@ -146,7 +149,7 @@ class TestAuditHardening(unittest.TestCase):
         self.assertEqual(bad.returncode, 2)
 
         bad_port = subprocess.run(
-            ["bash", str(script), "--check"],
+            [bash_bin, rel_script, "--check"],
             cwd=str(REPO_ROOT),
             env={**os.environ, "VLLM_PORT": "notaport"},
             capture_output=True,

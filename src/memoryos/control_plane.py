@@ -93,21 +93,36 @@ def _canonical_json(payload: Dict[str, Any]) -> str:
     return json.dumps(payload, sort_keys=True, separators=(",", ":"))
 
 
+_LEDGER_PATH_LOCKS: Dict[str, threading.RLock] = {}
+_LEDGER_PATH_LOCKS_GUARD = threading.Lock()
+
+
+def _get_ledger_path_lock(db_path: Path) -> threading.RLock:
+    key = str(Path(db_path).resolve())
+    with _LEDGER_PATH_LOCKS_GUARD:
+        lk = _LEDGER_PATH_LOCKS.get(key)
+        if lk is None:
+            lk = threading.RLock()
+            _LEDGER_PATH_LOCKS[key] = lk
+        return lk
+
+
 class ImmutableLedger:
     """SQLite WAL hash-chained audit ledger with tamper detection."""
 
     def __init__(self, db_path: Path):
         self.db_path = Path(db_path)
-        self._lock = threading.Lock()
-        self._init_schema()
+        self._lock = _get_ledger_path_lock(self.db_path)
+        with self._lock:
+            self._init_schema()
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(str(self.db_path), timeout=5.0)
+        conn = sqlite3.connect(str(self.db_path), timeout=30.0)
         try:
             conn.row_factory = sqlite3.Row
             conn.execute("PRAGMA journal_mode=WAL")
-            conn.execute("PRAGMA busy_timeout=5000")
+            conn.execute("PRAGMA busy_timeout=30000")
             with conn:
                 yield conn
         finally:
@@ -115,42 +130,98 @@ class ImmutableLedger:
 
     def _init_schema(self) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS control_plane_ledger (
-                    seq INTEGER PRIMARY KEY AUTOINCREMENT,
-                    event_id TEXT NOT NULL UNIQUE,
-                    created_at TEXT NOT NULL,
-                    previous_hash TEXT NOT NULL,
-                    payload_json TEXT NOT NULL,
-                    event_hash TEXT NOT NULL
-                )
-                """
-            )
-            conn.commit()
+        for attempt in range(10):
+            try:
+                with self._connect() as conn:
+                    conn.execute(
+                        """
+                        CREATE TABLE IF NOT EXISTS control_plane_ledger (
+                            seq INTEGER PRIMARY KEY AUTOINCREMENT,
+                            event_id TEXT NOT NULL UNIQUE,
+                            created_at TEXT NOT NULL,
+                            previous_hash TEXT NOT NULL,
+                            payload_json TEXT NOT NULL,
+                            event_hash TEXT NOT NULL
+                        )
+                        """
+                    )
+                    conn.commit()
+                return
+            except sqlite3.OperationalError as exc:
+                if attempt < 9 and ("locked" in str(exc).lower() or "busy" in str(exc).lower()):
+                    time.sleep(0.02 * (attempt + 1))
+                    continue
+                raise
 
-    def append(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+    @staticmethod
+    def _insert_on_conn(
+        conn: sqlite3.Connection,
+        *,
+        event_id: str,
+        created_at: str,
+        canonical: str,
+    ) -> Tuple[int, str, str]:
+        row = conn.execute(
+            "SELECT event_hash FROM control_plane_ledger ORDER BY seq DESC LIMIT 1"
+        ).fetchone()
+        prev_hash = str(row["event_hash"] if isinstance(row, sqlite3.Row) else row[0]) if row else ""
+        event_hash = hashlib.sha256((prev_hash + canonical).encode("utf-8")).hexdigest()
+        cur = conn.execute(
+            """
+            INSERT INTO control_plane_ledger
+            (event_id, created_at, previous_hash, payload_json, event_hash)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (event_id, created_at, prev_hash, canonical, event_hash),
+        )
+        return int(cur.lastrowid or 0), prev_hash, event_hash
+
+    def append(
+        self,
+        payload: Dict[str, Any],
+        *,
+        _conn: Optional[sqlite3.Connection] = None,
+    ) -> Dict[str, Any]:
         with self._lock:
             event_id = f"evt-{uuid.uuid4().hex[:12]}"
             created_at = datetime.now(timezone.utc).isoformat()
             canonical = _canonical_json(payload)
-            with self._connect() as conn:
-                row = conn.execute(
-                    "SELECT event_hash FROM control_plane_ledger ORDER BY seq DESC LIMIT 1"
-                ).fetchone()
-                prev_hash = str(row["event_hash"]) if row else ""
-                event_hash = hashlib.sha256((prev_hash + canonical).encode("utf-8")).hexdigest()
-                conn.execute(
-                    """
-                    INSERT INTO control_plane_ledger
-                    (event_id, created_at, previous_hash, payload_json, event_hash)
-                    VALUES (?, ?, ?, ?, ?)
-                    """,
-                    (event_id, created_at, prev_hash, canonical, event_hash),
+            if _conn is not None:
+                seq, prev_hash, event_hash = self._insert_on_conn(
+                    _conn, event_id=event_id, created_at=created_at, canonical=canonical
                 )
-                conn.commit()
+            else:
+                seq = 0
+                prev_hash = ""
+                event_hash = ""
+                for attempt in range(15):
+                    conn = sqlite3.connect(str(self.db_path), timeout=30.0, isolation_level=None)
+                    try:
+                        conn.row_factory = sqlite3.Row
+                        conn.execute("PRAGMA journal_mode=WAL")
+                        conn.execute("PRAGMA busy_timeout=30000")
+                        conn.execute("BEGIN IMMEDIATE")
+                        try:
+                            seq, prev_hash, event_hash = self._insert_on_conn(
+                                conn, event_id=event_id, created_at=created_at, canonical=canonical
+                            )
+                            conn.execute("COMMIT")
+                        except BaseException:
+                            try:
+                                conn.execute("ROLLBACK")
+                            except sqlite3.Error:
+                                pass
+                            raise
+                        break
+                    except sqlite3.OperationalError as exc:
+                        if attempt < 14 and ("locked" in str(exc).lower() or "busy" in str(exc).lower()):
+                            time.sleep(0.015 * (attempt + 1))
+                            continue
+                        raise
+                    finally:
+                        conn.close()
             return {
+                "seq": seq,
                 "event_id": event_id,
                 "created_at": created_at,
                 "previous_hash": prev_hash,
@@ -158,13 +229,19 @@ class ImmutableLedger:
                 "event_hash": event_hash,
             }
 
-    def verify(self) -> Dict[str, Any]:
+    def verify(self, *, _conn: Optional[sqlite3.Connection] = None) -> Dict[str, Any]:
         with self._lock:
-            with self._connect() as conn:
-                rows = conn.execute(
+            if _conn is not None:
+                rows = _conn.execute(
                     "SELECT seq, event_id, previous_hash, payload_json, event_hash "
                     "FROM control_plane_ledger ORDER BY seq ASC"
                 ).fetchall()
+            else:
+                with self._connect() as conn:
+                    rows = conn.execute(
+                        "SELECT seq, event_id, previous_hash, payload_json, event_hash "
+                        "FROM control_plane_ledger ORDER BY seq ASC"
+                    ).fetchall()
             prev_hash = ""
             for r in rows:
                 if str(r["previous_hash"]) != prev_hash:
@@ -540,6 +617,7 @@ def _exec_dependency_audit(context: "PluginContext", inputs: Dict[str, Any]) -> 
         root / "src" / "memoryos" / "control_plane.py",
         root / "src" / "memoryos" / "memory_keeper.py",
         root / "src" / "memoryos" / "speculative_offload.py",
+        root / "src" / "memoryos" / "carbon_capsule.py",
     ]
     heavy_mods = {"torch", "numpy", "sklearn", "onnxruntime"}
     issues: List[Dict[str, str]] = []

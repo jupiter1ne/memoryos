@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jupiter Studio — £19 Once (or £24 with Updates) vs £20/Month AI</title>
-<meta name="description" content="Own your AI desktop companion, Manifest V3 browser sidebar, and local Media Player for £19 once — or £24 with ongoing updates." />
+<title>Jupiter Studio | Stop Starting Over</title>
+<meta name="description" content="Pick up where you left off with Jupiter Studio. A Windows workspace with saved conversations, model comparison, and a one-off £24 price." />
 <link rel="icon" type="image/svg+xml" href="./assets/jupiter_lofi_mark.svg" />
 <style>
   :root {
@@ -66,15 +66,16 @@
     display: inline-block; text-align: center;
   }
   .btn:hover { border-color: var(--border-accent); background: var(--panel-3); }
-  .btn-primary { background: #F8FAFC; color: #05070B; border-color: #F8FAFC; font-weight: 700; }
-  .btn-primary:hover { background: #E2E8F0; color: #05070B; }
+  .btn-primary { background: #f5c518; color: #05070B; border-color: #f5c518; font-weight: 700; }
+  .btn-primary:hover { background: #e0b010; color: #05070B; border-color: #e0b010; }
   .card {
     border: 1px solid var(--border); border-radius: 14px; padding: 22px; background: var(--surface); margin-top: 22px;
   }
   .card h2, .card h3 { margin: 0 0 12px; font-size: 19px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--elevated); }
+  tbody tr:nth-child(even) td { background: rgba(248, 250, 252, 0.035); }
   td { color: var(--soft); }
   td strong { color: var(--text); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 22px; }
@@ -92,135 +93,47 @@
     <nav class="nav">
       <div class="brand">
         <span>Jupiter Studio</span>
-        <span class="pill">FROM £19 ONCE · NO SUBSCRIPTION</span>
+        <span class="pill">£24 ONCE · NO SUBSCRIPTION</span>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a class="btn" href="./index.html">Overview</a>
-        <a class="btn" href="https://github.com/jupiter1ne/memoryos">Free Core on GitHub</a>
+        <a class="btn" href="https://github.com/JupiterIsland/memoryos">Free Core on GitHub</a>
       </div>
     </nav>
 
     <section class="hero">
-      <span class="pill">ONE-TIME PURCHASE · BUILT FOR REAL-WORLD CHAOS</span>
-      <h1>Stop Paying £20/Month for One AI Box.</h1>
-      <p>
-        Get a local-first AI desktop app, a Chrome/Edge/Firefox companion sidebar, and a built-in Media Player — for less than a single month of a cloud AI subscription.
-      </p>
+      <h1>Stop Starting Over</h1>
+      <p>Jupiter Studio remembers your work so you can pick up where you left off. Reopen a saved chat, see the note you left yourself, and get back to it.</p>
+      <p><strong>£24 once. Windows download. Updates included.</strong></p>
+      <a class="btn btn-primary" id="buy-pro-btn" href="https://jupiterstudio.gumroad.com/l/fipgoj" target="_blank" rel="noopener noreferrer">Get Jupiter Studio — £24</a>
     </section>
 
-    <div class="tiers">
-      <div class="tier">
-        <div>
-          <span class="pill">STANDARD</span>
-          <div class="price-amount">£19 <span style="font-size:14px; font-weight:600; color:var(--soft);">one-time</span></div>
-          <p style="margin:0; font-size:13.5px; color:var(--soft);">Everything you need to run Jupiter Studio locally right now.</p>
-          <ul>
-            <li>Packaged Jupiter Studio app (Windows &amp; Linux)</li>
-            <li>Manifest V3 Browser Extension (Chrome, Edge, Firefox)</li>
-            <li>Built-In Media Player (MP3, FLAC, WAV, MP4, WebM) + mini-player</li>
-            <li>Starter ADHD-friendly Fabric-compatible patterns</li>
-          </ul>
-        </div>
-        <!-- Replace href with your live Gumroad or Lemon Squeezy £19 checkout URL -->
-        <a class="btn" id="buy-standard-btn" href="#checkout-setup">Buy Standard — £19</a>
-      </div>
+    <section class="card" aria-labelledby="included">
+      <h2 id="included">What’s included</h2>
+      <ul>
+        <li><strong>Where Was I?</strong> Reopen your most recent chat and see your latest saved next step.</li>
+        <li><strong>Frank the Router</strong> helps choose a suitable model from the options you’ve set up.</li>
+        <li><strong>Dual Arena</strong> puts two model replies side by side so you can compare them yourself.</li>
+        <li><strong>VRAM Guard</strong> can unload idle local models to free GPU memory.</li>
+      </ul>
+      <p>The Windows download also includes the browser extension and MCP setup kit. Jupiter Studio has a built-in player for local media.</p>
+      <p>Use compatible local models or bring your own cloud API keys. Your cloud provider may charge separately.</p>
+    </section>
 
-      <div class="tier featured">
-        <div>
-          <span class="pill">PRO + UPDATES</span>
-          <div class="price-amount">£24 <span style="font-size:14px; font-weight:600; color:var(--soft);">one-time</span></div>
-          <p style="margin:0; font-size:13.5px; color:var(--soft);">Full package plus ongoing app updates &amp; new workflow packs.</p>
-          <ul>
-            <li>Everything in Standard (£19)</li>
-            <li><strong>Ongoing app updates</strong> as new features ship</li>
-            <li><strong>New Fabric-compatible pattern packs</strong> &amp; presets</li>
-            <li>Priority bug-fix builds for Windows &amp; Linux</li>
-          </ul>
-        </div>
-        <!-- Replace href with your live Gumroad or Lemon Squeezy £24 checkout URL -->
-        <a class="btn btn-primary" id="buy-pro-btn" href="#checkout-setup">Buy Pro + Updates — £24</a>
-      </div>
-    </div>
+    <section class="card" aria-labelledby="founder">
+      <h2 id="founder">Why I built it</h2>
+      <p>I’ve spent years building websites and forums and sharing music archives through RJMedia. I built Jupiter Studio because I know what it’s like to come back from making a brew and spend ten minutes working out where I left off.</p>
+      <p>Version 1 starts here. Future updates will be shaped by the people using it.</p>
+      <p>Frank · RJMedia</p>
+    </section>
 
-    <div class="card">
-      <h2>What £20/Month Cloud AI Gives You vs. Jupiter Studio (£19 / £24 Once)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Typical £20/mo Cloud AI (e.g. ChatGPT Plus)</th>
-              <th>Jupiter Studio (£19 once · £24 w/ updates)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1-Year Cost</strong></td>
-              <td>~£240/year (stops working if you cancel)</td>
-              <td><strong>£19 or £24 once</strong> (yours to keep)</td>
-            </tr>
-            <tr>
-              <td><strong>Where Your Data Lives</strong></td>
-              <td>Vendor's cloud servers</td>
-              <td><strong>Your own laptop</strong> (local SQLite vault &amp; receipts)</td>
-            </tr>
-            <tr>
-              <td><strong>Browser Sidebar</strong></td>
-              <td>Locked to one vendor's model</td>
-              <td><strong>Manifest V3 extension</strong> — grab pages/YouTube &amp; pick any model</td>
-            </tr>
-            <tr>
-              <td><strong>Daily Media Player</strong></td>
-              <td>Not included</td>
-              <td><strong>Built-in MP3/FLAC/WAV/MP4 player</strong> + persistent mini-player</td>
-            </tr>
-            <tr>
-              <td><strong>Model Choice</strong></td>
-              <td>OpenAI models only</td>
-              <td><strong>Local (Ollama / AMD Lemonade)</strong> + OpenAI, DeepSeek, Mistral, Gemini, Groq via your own keys</td>
-            </tr>
-            <tr>
-              <td><strong>1-Click Workflows</strong></td>
-              <td>Custom GPTs inside their walled garden</td>
-              <td><strong>Open Fabric-compatible <code>system.md</code> patterns</strong> (MIT credited to Daniel Miessler)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin:12px 0 0; font-size:12.5px; color:var(--muted);">
-        Glass Box note: Cloud API calls (if you choose to add OpenAI, DeepSeek, Mistral, or Gemini keys) are billed separately by those providers or run on their free tiers. Local models via Ollama/Lemonade cost £0.
-      </p>
-    </div>
-
-    <div class="grid">
-      <div class="card" style="margin-top:0;">
-        <h3>Why People Keep It Open Every Day</h3>
-        <p style="margin:0; font-size:14px; color:var(--soft);">
-          Most AI apps get closed after one question. Jupiter Studio combines a <strong>local Media Player</strong> (music &amp; video on your desktop) with a <strong>1-click Browser Sidebar</strong> so your workflows are always one click away.
-        </p>
-      </div>
-      <div class="card" style="margin-top:0;">
-        <h3>Quick FAQ</h3>
-        <div class="faq-item">
-          <div class="faq-q">Can I inspect the code first?</div>
-          <p class="faq-a">Yes — the core source is open at <a href="https://github.com/jupiter1ne/memoryos">github.com/jupiter1ne/memoryos</a>.</p>
-        </div>
-        <div class="faq-item" style="margin-bottom:0;">
-          <div class="faq-q">What's the difference between £19 and £24?</div>
-          <p class="faq-a">£19 gets you the current packaged release. £24 includes ongoing updates and future workflow pattern packs.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" id="checkout-setup">
-      <h3>Checkout Link Setup (For Store Owner)</h3>
-      <p style="margin:0; font-size:13.5px; color:var(--soft);">
-        Replace <code>#checkout-setup</code> on <code>#buy-standard-btn</code> (£19) and <code>#buy-pro-btn</code> (£24) with your live Gumroad or Lemon Squeezy URLs. Zero tracking cookies or ad scripts are used on this page.
-      </p>
-    </div>
+    <section class="card" id="checkout-setup" aria-labelledby="checkout-status">
+      <h2 id="checkout-status">Checkout</h2>
+      <p>The £24 Windows download is live on Gumroad: <a href="https://jupiterstudio.gumroad.com/l/fipgoj" target="_blank" rel="noopener noreferrer">jupiterstudio.gumroad.com/l/fipgoj</a>.</p>
+    </section>
 
     <footer>
-      <span>RJMedia / JupiterIsland · Carlisle, UK</span>
+      <span>Frank · RJMedia · Carlisle, UK</span>
       <span>MIT-compatible Fabric pattern format credited to Daniel Miessler</span>
     </footer>
   </div>

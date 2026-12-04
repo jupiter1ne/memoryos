@@ -275,10 +275,18 @@ if HAS_FASTAPI:
         action: str = "acknowledge"
         penalty: Optional[float] = None
 
+    from contextlib import asynccontextmanager
+
+    @asynccontextmanager
+    async def _lifespan(_app: FastAPI):
+        _init_services()
+        yield
+
     app = FastAPI(
         title="MemoryOS Router",
         description="Lightweight routing engine for hybrid Jupiter Desktop + MemoryOS Quiet Advisor",
         version="0.4.0",
+        lifespan=_lifespan,
     )
     app.state.bound_host = "127.0.0.1"
 
@@ -316,10 +324,6 @@ if HAS_FASTAPI:
             response.headers["Access-Control-Allow-Origin"] = origin
             response.headers["Vary"] = "Origin"
         return response
-
-    @app.on_event("startup")
-    async def _on_startup() -> None:
-        _init_services()
 
     @app.get("/")
     async def index_page():

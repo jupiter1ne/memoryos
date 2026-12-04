@@ -1708,8 +1708,35 @@ class BoostControlCentreAndTelemetryTests(unittest.TestCase):
             "ledger-out-",
             "ledger-trace-",
             "ledger-artifacts-",
+            "cc-reentry-card",
+            "chat-reentry-card",
+            "resumeWhereILeftOff(",
+            "saveQuickBreadcrumb(",
+            "· Interrupted",
+            "frank-warden",
+            "frank-warden-canvas",
+            "drawFrankLollipopCanvas",
+            "AMD K6-2 MMX",
+            "theme-arena",
+            "btn-atari-mp",
+            "btn-atari-arena",
+            "toggleAtariSynth",
+            "recordArenaWin",
+            "body.arena-armed",
         ):
             self.assertIn(marker, STUDIO_HTML)
+
+    def test_interrupted_stream_is_labeled_and_excluded_from_history(self) -> None:
+        """Verify premature SSE disconnect leaves partial text labeled Interrupted and out of chatHistory."""
+        from apps.jupiter_studio_ui import STUDIO_HTML
+
+        # Single-stream handler only pushes to chatHistory inside `ev === "done"`
+        single_fn = STUDIO_HTML.split("async function sendPromptSingle()")[1].split("async function sendPromptArena()")[0]
+        self.assertEqual(single_fn.count("chatHistory.push("), 2)
+        done_branch = single_fn.split('} else if (ev === "done") {')[1].split('} else if (ev === "error") {')[0]
+        self.assertEqual(done_branch.count("chatHistory.push("), 2)
+        self.assertIn("if (!doneFlag && !gatedPaused)", single_fn)
+        self.assertIn("`${modelLabel} · Interrupted`", single_fn)
 
 
 if __name__ == "__main__":

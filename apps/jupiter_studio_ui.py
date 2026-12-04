@@ -12,28 +12,31 @@ STUDIO_HTML = r"""<!DOCTYPE html>
 <style>
   :root,
   [data-theme="dark"] {
-    --bg: #05070B;
-    --bg-rail: #0B1020;
-    --bg-surface: #111827;
-    --bg-elevated: #1A2233;
-    --bg-hover: rgba(248, 250, 252, 0.08);
-    --bg-active: rgba(248, 250, 252, 0.15);
-    --border: rgba(255, 255, 255, 0.15);
-    --border-strong: rgba(255, 255, 255, 0.28);
-    --border-accent: rgba(248, 250, 252, 0.65);
-    --text: #F8FAFC;
-    --text-soft: #CBD5E1;
-    --muted: #94A3B8;
-    --accent: #F8FAFC;
-    --accent-dim: rgba(248, 250, 252, 0.10);
-    --cyan: #E2E8F0;
-    --amber: #CBD5E1;
-    --orange: #E2E8F0;
-    --green: #F8FAFC;
-    --red: #ff2a5f;
-    --purple: #CBD5E1;
-    --user-bg: #1A2233;
-    --code-bg: #070A12;
+    --bg: #070b14;
+    --bg-rail: #0d1424;
+    --bg-surface: #131c30;
+    --bg-elevated: #1c2842;
+    --surface-alt: #182338;
+    --card-alt: linear-gradient(155deg, rgba(28, 40, 66, 0.72), rgba(13, 20, 36, 0.88));
+    --row-alt: rgba(56, 189, 248, 0.06);
+    --bg-hover: rgba(56, 189, 248, 0.10);
+    --bg-active: rgba(56, 189, 248, 0.18);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-strong: rgba(148, 163, 184, 0.34);
+    --border-accent: rgba(56, 189, 248, 0.62);
+    --text: #f8fafc;
+    --text-soft: #e2e8f0;
+    --muted: #a8b8cf;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.14);
+    --cyan: #22d3ee;
+    --amber: #fbbf24;
+    --orange: #fb923c;
+    --green: #34d399;
+    --red: #fb7185;
+    --purple: #a78bfa;
+    --user-bg: #1e293b;
+    --code-bg: #050811;
     --shadow-lg: 0 22px 56px rgba(2, 4, 10, 0.80);
     --radius-sm: 6px;
     --radius-md: 10px;
@@ -44,56 +47,186 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   }
 
   [data-theme="light"] {
-    --bg: #eef2f7;
-    --bg-rail: rgba(255, 255, 255, 0.66);
-    --bg-surface: rgba(255, 255, 255, 0.58);
-    --bg-elevated: rgba(241, 245, 249, 0.78);
-    --bg-hover: rgba(15, 23, 42, 0.05);
-    --bg-active: rgba(15, 23, 42, 0.10);
-    --border: rgba(15, 23, 42, 0.11);
-    --border-strong: rgba(15, 23, 42, 0.24);
-    --border-accent: rgba(15, 23, 42, 0.56);
+    --bg: #e7edf5;
+    --bg-rail: #f5f8fc;
+    --bg-surface: #ffffff;
+    --bg-elevated: #edf2f9;
+    --surface-alt: #e4ebf4;
+    --card-alt: linear-gradient(155deg, rgba(235, 242, 252, 0.94), rgba(220, 230, 244, 0.84));
+    --row-alt: rgba(15, 23, 42, 0.045);
+    --bg-hover: rgba(37, 99, 235, 0.07);
+    --bg-active: rgba(37, 99, 235, 0.13);
+    --border: rgba(15, 23, 42, 0.13);
+    --border-strong: rgba(15, 23, 42, 0.26);
+    --border-accent: rgba(29, 78, 216, 0.52);
     --text: #0f172a;
-    --text-soft: #334155;
-    --muted: #64748b;
-    --accent: #1e293b;
-    --accent-dim: rgba(15, 23, 42, 0.07);
-    --cyan: #0f172a;
-    --amber: #334155;
-    --orange: #1e293b;
-    --green: #0f172a;
+    --text-soft: #1e293b;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-dim: rgba(29, 78, 216, 0.10);
+    --cyan: #0e7490;
+    --amber: #b45309;
+    --orange: #c2410c;
+    --green: #047857;
     --red: #dc2626;
-    --purple: #334155;
-    --user-bg: rgba(241, 245, 249, 0.72);
-    --code-bg: rgba(248, 250, 252, 0.88);
+    --purple: #6d28d9;
+    --user-bg: #dbe7f6;
+    --code-bg: #f1f5f9;
     --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.11);
   }
 
   /* ═══ PURPLE GLASS — 2030 CSS CRAFT SHOWCASE (EDITION 01) ═══ */
   [data-theme="purple"] {
     --bg: #04010a;
-    --bg-rail: rgba(16, 6, 36, 0.56);
-    --bg-surface: rgba(28, 12, 58, 0.44);
-    --bg-elevated: rgba(52, 22, 106, 0.56);
-    --bg-hover: rgba(216, 180, 254, 0.10);
-    --bg-active: rgba(192, 132, 252, 0.22);
-    --border: rgba(216, 180, 254, 0.20);
-    --border-strong: rgba(232, 121, 249, 0.46);
-    --border-accent: rgba(192, 132, 252, 0.72);
+    --bg-rail: rgba(16, 6, 36, 0.72);
+    --bg-surface: rgba(28, 12, 58, 0.56);
+    --bg-elevated: rgba(52, 22, 106, 0.68);
+    --surface-alt: rgba(40, 18, 82, 0.64);
+    --card-alt: linear-gradient(155deg, rgba(56, 24, 110, 0.68), rgba(22, 8, 48, 0.78));
+    --row-alt: rgba(192, 132, 252, 0.09);
+    --bg-hover: rgba(216, 180, 254, 0.12);
+    --bg-active: rgba(192, 132, 252, 0.24);
+    --border: rgba(216, 180, 254, 0.22);
+    --border-strong: rgba(232, 121, 249, 0.48);
+    --border-accent: rgba(192, 132, 252, 0.78);
     --text: #faf5ff;
     --text-soft: #e9d5ff;
-    --muted: #a78bfa;
+    --muted: #c4b5fd;
     --accent: #c084fc;
-    --accent-dim: rgba(168, 85, 247, 0.20);
-    --cyan: #e879f9;
-    --amber: #d8b4fe;
-    --orange: #c084fc;
-    --green: #f3e8ff;
-    --red: #ff2a5f;
-    --purple: #c084fc;
-    --user-bg: rgba(46, 16, 92, 0.54);
-    --code-bg: rgba(8, 3, 20, 0.80);
+    --accent-dim: rgba(168, 85, 247, 0.22);
+    --cyan: #38bdf8;
+    --amber: #facc15;
+    --orange: #fb923c;
+    --green: #4ade80;
+    --red: #fb7185;
+    --purple: #e879f9;
+    --user-bg: rgba(58, 22, 114, 0.68);
+    --code-bg: rgba(8, 3, 20, 0.86);
     --shadow-lg: 0 24px 64px rgba(4, 0, 14, 0.78), 0 0 36px rgba(168, 85, 247, 0.14);
+  }
+
+  /* ═══ ARENA — HIGH-CONTRAST YELLOW / WHITE / BLACK ═══ */
+  [data-theme="arena"] {
+    --bg: #050507;
+    --bg-rail: #0c0d11;
+    --bg-surface: #13151c;
+    --bg-elevated: #1d202b;
+    --surface-alt: #181a24;
+    --card-alt: linear-gradient(155deg, rgba(31, 34, 46, 0.88), rgba(16, 18, 25, 0.94));
+    --row-alt: rgba(250, 204, 21, 0.07);
+    --bg-hover: rgba(250, 204, 21, 0.12);
+    --bg-active: rgba(250, 204, 21, 0.22);
+    --border: rgba(255, 255, 255, 0.20);
+    --border-strong: rgba(250, 204, 21, 0.55);
+    --border-accent: #facc15;
+    --text: #ffffff;
+    --text-soft: #f4f4f5;
+    --muted: #b4b4be;
+    --accent: #facc15;
+    --accent-dim: rgba(250, 204, 21, 0.16);
+    --cyan: #38bdf8;
+    --amber: #facc15;
+    --orange: #fb923c;
+    --green: #4ade80;
+    --red: #ff3b6b;
+    --purple: #c084fc;
+    --user-bg: #1e202b;
+    --code-bg: #000000;
+    --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.88);
+  }
+
+  [data-theme="arena"] body {
+    background-color: #050506;
+    background-image:
+      radial-gradient(ellipse 64% 48% at 88% 6%, rgba(250, 204, 21, 0.13), transparent 62%),
+      radial-gradient(ellipse 56% 48% at 12% 94%, rgba(255, 255, 255, 0.06), transparent 64%),
+      linear-gradient(165deg, #050506 0%, #09090b 60%, #000000 100%);
+  }
+
+  [data-theme="arena"] .btn-send {
+    background: #facc15 !important;
+    color: #050506 !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.42);
+  }
+
+  [data-theme="arena"] .brand-title,
+  [data-theme="arena"] .empty-title {
+    background: linear-gradient(125deg, #ffffff 15%, #fde047 65%, #facc15 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  body.arena-armed .composer-card {
+    border-color: #facc15;
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.35), 0 18px 44px rgba(0, 0, 0, 0.65);
+  }
+
+  body.arena-armed .tool-pill.arena-active {
+    background: #facc15;
+    color: #050506;
+    border-color: #ffffff;
+    font-weight: 700;
+  }
+
+  body.arena-armed .btn-send {
+    background: linear-gradient(135deg, #fde047 0%, #facc15 100%) !important;
+    color: #050506 !important;
+    border-color: #ffffff !important;
+  }
+
+  [data-theme="arena"] .cc-card,
+  [data-theme="arena"] .starter-card,
+  [data-theme="arena"] .composer-card {
+    background: linear-gradient(155deg, #161822 0%, #0d0f15 100%);
+    border-color: rgba(255, 255, 255, 0.22);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  [data-theme="arena"] .cc-wrap > .cc-card:nth-of-type(even),
+  [data-theme="arena"] .cc-grid > .cc-card:nth-child(even),
+  [data-theme="arena"] .starter-grid > .starter-card:nth-child(even) {
+    background: var(--card-alt);
+    border-color: rgba(250, 204, 21, 0.44);
+  }
+
+  .arena-col {
+    border: 1px solid rgba(250, 204, 21, 0.48) !important;
+    background: #0d0f15 !important;
+    color: #ffffff !important;
+  }
+
+  .arena-col[data-side="right"] {
+    border-color: rgba(255, 255, 255, 0.46) !important;
+    background: #171a24 !important;
+  }
+
+  .arena-col .md-body {
+    color: #f4f4f5;
+  }
+
+  .arena-keep-btn {
+    border-color: #facc15 !important;
+    background: #facc15 !important;
+    color: #050506 !important;
+    font-weight: 700 !important;
+  }
+
+  .arena-keep-btn:hover {
+    background: #ffffff !important;
+    color: #050506 !important;
+  }
+
+  [data-theme="light"] .arena-col {
+    background: #ffffff !important;
+    color: #050506 !important;
+    border: 2px solid #050506 !important;
+    box-shadow: 4px 4px 0 #facc15;
+  }
+
+  [data-theme="light"] .arena-col .md-body {
+    color: #050506 !important;
   }
 
   @keyframes purpleAuraShift {
@@ -161,8 +294,15 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   [data-theme="dark"] .cc-card,
   [data-theme="dark"] .starter-card,
   [data-theme="dark"] .composer-card {
-    background: linear-gradient(155deg, rgba(34, 39, 54, 0.52), rgba(13, 15, 22, 0.72));
+    background: linear-gradient(155deg, rgba(22, 32, 54, 0.78), rgba(13, 19, 34, 0.90));
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  [data-theme="dark"] .cc-wrap > .cc-card:nth-of-type(even),
+  [data-theme="dark"] .cc-grid > .cc-card:nth-child(even),
+  [data-theme="dark"] .starter-grid > .starter-card:nth-child(even) {
+    background: var(--card-alt);
+    border-color: rgba(56, 189, 248, 0.24);
   }
 
   [data-theme="dark"] .cc-card:hover,
@@ -194,8 +334,15 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   [data-theme="light"] .cc-card,
   [data-theme="light"] .starter-card,
   [data-theme="light"] .composer-card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(241, 245, 249, 0.62));
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 252, 0.88));
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  [data-theme="light"] .cc-wrap > .cc-card:nth-of-type(even),
+  [data-theme="light"] .cc-grid > .cc-card:nth-child(even),
+  [data-theme="light"] .starter-grid > .starter-card:nth-child(even) {
+    background: var(--card-alt);
+    border-color: rgba(29, 78, 216, 0.22);
   }
 
   [data-theme="light"] .cc-card:hover,
@@ -233,8 +380,15 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   [data-theme="purple"] .cc-card,
   [data-theme="purple"] .starter-card,
   [data-theme="purple"] .composer-card {
-    background: linear-gradient(155deg, rgba(52, 20, 102, 0.44), rgba(12, 4, 28, 0.64));
+    background: linear-gradient(155deg, rgba(52, 20, 102, 0.48), rgba(14, 5, 34, 0.68));
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  [data-theme="purple"] .cc-wrap > .cc-card:nth-of-type(even),
+  [data-theme="purple"] .cc-grid > .cc-card:nth-child(even),
+  [data-theme="purple"] .starter-grid > .starter-card:nth-child(even) {
+    background: var(--card-alt);
+    border-color: rgba(232, 121, 249, 0.36);
   }
 
   [data-theme="purple"] .cc-card:hover,
@@ -449,10 +603,14 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .session-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 8px 10px;
+    padding: 10px 10px 14px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+  }
+
+  .session-scroll > * {
+    flex-shrink: 0;
   }
 
   .session-item {
@@ -463,9 +621,15 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     gap: 8px;
     padding: 9px 10px;
     border-radius: 8px;
-    border: 1px solid transparent;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    background: var(--bg-surface);
     cursor: pointer;
     transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .session-item:nth-child(even) {
+    background: var(--surface-alt);
+    border-color: var(--border);
   }
 
   .session-item:hover {
@@ -615,20 +779,32 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .ws-file-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 6px 10px;
+    padding: 8px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ws-file-scroll > * {
+    flex-shrink: 0;
   }
 
   .ws-file-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 8px;
+    padding: 6px 8px;
     border-radius: 6px;
+    border: 1px solid transparent;
     cursor: pointer;
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-soft);
     user-select: none;
+  }
+
+  .ws-file-row:nth-child(even) {
+    background: var(--row-alt);
   }
 
   .ws-file-row:hover {
@@ -683,11 +859,18 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--bg-surface);
     font-size: 12px;
+  }
+
+  .mem-fact-card:nth-child(even) {
+    background: var(--surface-alt);
+    border-color: var(--border-strong);
   }
 
   .mem-topic-pill {
@@ -840,10 +1023,12 @@ STUDIO_HTML = r"""<!DOCTYPE html>
 
   .topbar {
     height: 54px;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(9, 10, 15, 0.72);
-    backdrop-filter: blur(12px);
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border-strong);
+    background: rgba(13, 15, 22, 0.84);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -854,11 +1039,18 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   }
 
   [data-theme="dark"] .topbar {
-    background: rgba(14, 16, 23, 0.68);
+    background: rgba(13, 15, 22, 0.82);
+    border-bottom-color: #2a3348;
+  }
+
+  [data-theme="arena"] .topbar {
+    background: rgba(10, 10, 14, 0.92);
+    border-bottom-color: rgba(245, 197, 24, 0.42);
   }
 
   [data-theme="light"] .topbar {
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
   }
 
   [data-theme="purple"] .topbar {
@@ -869,48 +1061,70 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 20px 24px 36px;
+    padding: 22px 26px 44px;
     display: none;
     flex-direction: column;
-    gap: 16px;
+    gap: 22px;
+  }
+
+  .cc-wrap > * {
+    flex-shrink: 0;
+  }
+
+  .cc-wrap > .cc-card + .cc-card,
+  .cc-wrap > .cc-grid + .cc-card,
+  .cc-wrap > .cc-card + .cc-grid {
+    margin-top: 4px;
   }
 
   .cc-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 14px;
+    gap: 18px;
+    align-items: start;
   }
 
   .cc-card {
     background: var(--bg-surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: 12px;
-    padding: 15px 17px;
+    padding: 17px 19px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .cc-wrap > .cc-card:nth-of-type(even),
+  .cc-grid > .cc-card:nth-child(even) {
+    background: var(--surface-alt);
   }
 
   .cc-card .cc-card {
     background: var(--bg-elevated);
+    margin-top: 4px;
   }
 
   .cc-kpi-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 4px;
+    gap: 12px;
+    margin-top: 6px;
   }
 
   .cc-kpi-cell {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 13px 15px;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
+  }
+
+  .cc-kpi-cell:nth-child(even) {
+    background: var(--surface-alt);
+    border-color: var(--border-strong);
   }
 
   .cc-kpi-k {
@@ -1164,20 +1378,34 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     border-collapse: collapse;
     font-family: var(--font-mono);
     font-size: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-surface);
   }
 
   .cc-table th, .cc-table td {
     text-align: left;
-    padding: 6px 8px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--border);
     color: var(--text-soft);
   }
 
   .cc-table th {
-    color: var(--muted);
-    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-elevated);
+    font-weight: 700;
     font-size: 10px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  .cc-table tbody tr:nth-child(even) td {
+    background: var(--row-alt);
+  }
+
+  .cc-table tbody tr:hover td {
+    background: var(--bg-hover);
   }
 
   .topbar-left {
@@ -1221,26 +1449,34 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   }
 
   #target-selector {
-    height: 32px;
-    max-width: min(320px, 38vw);
-    border-radius: 8px;
-    border: 1px solid var(--border);
+    height: 34px;
+    max-width: min(330px, 38vw);
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
     background: var(--bg-surface);
     color: var(--text);
-    padding: 0 26px 0 10px;
+    padding: 0 26px 0 12px;
     font-family: var(--font-mono);
     font-size: 11.5px;
-    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 32px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     outline: none;
     cursor: pointer;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
 
   #target-selector:hover {
-    border-color: var(--border-strong);
+    border-color: #f5c518;
+    box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.22);
+  }
+
+  [data-theme="light"] #target-selector:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-dim);
   }
 
   #target-selector:focus {
@@ -1313,22 +1549,117 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     border: 1px solid var(--border);
   }
 
+  .theme-switch[aria-label="Console Stage"] {
+    background: var(--bg-surface);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+  }
+
+  .theme-switch[aria-label="Console Stage"] .theme-btn {
+    padding: 0 13px;
+    height: 28px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .theme-switch[aria-label="Console Stage"] .theme-btn.active {
+    background: var(--bg-elevated);
+    color: #f5c518;
+    border-color: rgba(245, 197, 24, 0.40);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
+  [data-theme="light"] .theme-switch[aria-label="Console Stage"] .theme-btn.active {
+    color: var(--accent);
+    border-color: var(--border-accent);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+
   .btn-clear {
     height: 30px;
-    padding: 0 10px;
+    padding: 0 11px;
     border-radius: 7px;
-    border: 1px solid var(--border);
+    border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.16s ease;
   }
 
   .btn-clear:hover {
     color: var(--text);
     border-color: var(--border-strong);
-    background: var(--bg-hover);
+    background: var(--bg-surface);
+  }
+
+  .btn-clear.active {
+    color: var(--text);
+    border-color: var(--border-accent);
+    background: var(--accent-dim);
+    font-weight: 700;
+  }
+
+  #btn-eng-mode {
+    border: 1px dashed var(--border-strong);
+  }
+
+  #btn-eng-mode[aria-pressed="true"] {
+    background: rgba(245, 197, 24, 0.14);
+    border: 1px solid #f5c518;
+    color: #f5c518;
+  }
+
+  [data-theme="light"] #btn-eng-mode[aria-pressed="true"] {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-clear[onclick="clearChat()"] {
+    background: #f5c518;
+    color: #050506;
+    border-color: #f5c518;
+    font-weight: 700;
+  }
+
+  .btn-clear[onclick="clearChat()"]:hover {
+    background: #e0b010;
+    color: #050506;
+    border-color: #e0b010;
+  }
+
+  #cockpit-vram-pill {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    background: rgba(52, 211, 153, 0.10);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+  }
+
+  #cockpit-vram-pill:hover {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.18);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 960px) {
+    #cockpit-vram-pill {
+      display: none;
+    }
+  }
+
+  body:not(.eng-mode) .eng-only {
+    display: none !important;
   }
 
   .settings-wrap {
@@ -1436,14 +1767,25 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
+  }
+
+  .thread-inner > * {
+    flex-shrink: 0;
   }
 
   .empty-state {
-    margin: 32px auto 16px;
-    max-width: 640px;
+    margin: 28px auto 20px;
+    max-width: 680px;
     width: 100%;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .empty-state > * {
+    flex-shrink: 0;
   }
 
   .empty-badge {
@@ -1563,18 +1905,23 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .starter-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 14px;
+    margin-top: 6px;
   }
 
   .starter-card {
     text-align: left;
-    padding: 13px 15px;
+    padding: 14px 16px;
     border-radius: 10px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--bg-surface);
     color: var(--text);
     cursor: pointer;
     transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+
+  .starter-card:nth-child(even) {
+    background: var(--surface-alt);
   }
 
   .starter-card:hover {
@@ -1599,6 +1946,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .msg {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     gap: 8px;
     animation: msgIn 0.18s ease-out;
     position: relative;
@@ -1615,8 +1963,9 @@ STUDIO_HTML = r"""<!DOCTYPE html>
     min-width: 180px;
     background: var(--user-bg);
     border: 1px solid var(--border-strong);
+    border-right: 3px solid var(--accent);
     border-radius: 14px 14px 3px 14px;
-    padding: 11px 15px 12px;
+    padding: 12px 16px 13px;
     color: var(--text);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   }
@@ -1624,11 +1973,15 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   .msg.assistant {
     align-self: stretch;
     background: var(--bg-surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-left: 3px solid var(--border-accent);
     border-radius: 12px;
-    padding: 13px 18px 15px;
+    padding: 14px 18px 16px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  }
+
+  .msg.assistant:nth-of-type(even) {
+    background: var(--surface-alt);
   }
 
   .msg-head {
@@ -2125,17 +2478,17 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   }
 
   [data-theme="dark"] .btn-send {
-    background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
-    color: #090b10;
-    border-color: rgba(248, 250, 252, 0.75);
-    box-shadow: 0 4px 18px rgba(226, 232, 240, 0.16);
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #030712;
+    border-color: rgba(125, 211, 252, 0.85);
+    box-shadow: 0 4px 18px rgba(56, 189, 248, 0.28);
   }
 
   [data-theme="light"] .btn-send {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     color: #ffffff;
-    border-color: rgba(15, 23, 42, 0.72);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    border-color: rgba(29, 78, 216, 0.85);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.24);
   }
 
   [data-theme="purple"] .btn-send {
@@ -2384,6 +2737,229 @@ STUDIO_HTML = r"""<!DOCTYPE html>
   #toast.show {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  /* ── FRANK THE ROUTING LOLLIPOP MAN (CARTOON COMPANION) ─── */
+  #frank-warden {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 880;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: min(390px, calc(100vw - 28px));
+    transition: bottom 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    pointer-events: auto;
+  }
+
+  body.stage-ops #frank-warden {
+    bottom: 152px;
+  }
+
+  body.mini-player-open #frank-warden {
+    bottom: 78px;
+  }
+
+  body.stage-ops.mini-player-open #frank-warden {
+    bottom: 152px;
+  }
+
+  #frank-warden.docked {
+    display: none;
+  }
+
+  .fw-bubble {
+    flex: 1;
+    min-width: 215px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1px solid var(--border-accent);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg), 0 0 24px rgba(217, 249, 56, 0.10);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+  }
+
+  .fw-bubble::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    bottom: 24px;
+    width: 12px;
+    height: 12px;
+    background: var(--bg-elevated);
+    border-right: 1px solid var(--border-accent);
+    border-bottom: 1px solid var(--border-accent);
+    transform: rotate(-45deg);
+  }
+
+  .fw-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .fw-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .fw-name {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .fw-signal-pill {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 249, 56, 0.55);
+    background: rgba(217, 249, 56, 0.14);
+    color: #e9f98b;
+  }
+
+  [data-theme="light"] .fw-signal-pill {
+    color: #365314;
+    background: rgba(190, 242, 100, 0.45);
+    border-color: rgba(77, 124, 15, 0.45);
+  }
+
+  .fw-signal-pill.sig-stop {
+    border-color: rgba(255, 42, 95, 0.65);
+    background: rgba(255, 42, 95, 0.16);
+    color: #ff85a3;
+  }
+
+  [data-theme="light"] .fw-signal-pill.sig-stop {
+    color: #991b1b;
+    background: rgba(254, 202, 202, 0.7);
+  }
+
+  .fw-signal-pill.sig-go {
+    border-color: rgba(52, 211, 153, 0.6);
+    background: rgba(52, 211, 153, 0.16);
+    color: #6ee7b7;
+  }
+
+  [data-theme="light"] .fw-signal-pill.sig-go {
+    color: #065f46;
+    background: rgba(167, 243, 208, 0.7);
+  }
+
+  .fw-speech {
+    font-size: 12px;
+    line-height: 1.42;
+    color: var(--text-soft);
+  }
+
+  .fw-route-line {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fw-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .fw-avatar-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-rail);
+    border-radius: 14px;
+    padding: 4px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+
+  .fw-avatar-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 249, 56, 0.7);
+  }
+
+  .fw-shirt-tag {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #d9f938;
+    opacity: 0.92;
+  }
+
+  [data-theme="light"] .fw-shirt-tag {
+    color: #3f6212;
+  }
+
+  #frank-warden-pill {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 880;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+  }
+
+  #frank-warden-pill.visible {
+    display: inline-flex;
+  }
+
+  body.stage-ops #frank-warden-pill {
+    bottom: 152px;
+  }
+
+  body.mini-player-open #frank-warden-pill {
+    bottom: 78px;
+  }
+
+  .fw-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #d9f938;
+    box-shadow: 0 0 8px rgba(217, 249, 56, 0.8);
+  }
+
+  @media (max-width: 900px) {
+    #frank-warden {
+      right: 12px;
+      max-width: calc(100vw - 24px);
+    }
+    .fw-bubble::after { display: none; }
   }
 
   @media (max-width: 900px) {
@@ -2661,15 +3237,17 @@ STUDIO_HTML = r"""<!DOCTYPE html>
       </div>
 
       <div class="topbar-right">
+        <button id="cockpit-vram-pill" onclick="reclaimVramNow()" title="Live local GPU headroom — click to unload idle local models &amp; reclaim VRAM">VRAM: 0 MB · Free</button>
         <div class="theme-switch" role="group" aria-label="Console Stage">
-          <button class="theme-btn active" id="stage-btn-cc" onclick="switchStageView('control')">Mission Control</button>
-          <button class="theme-btn" id="stage-btn-ops" onclick="switchStageView('ops')">Chat</button>
-          <button class="theme-btn" id="stage-btn-vault" onclick="switchStageView('vault')">Carbon Vault</button>
-          <button class="theme-btn" id="stage-btn-wayback" onclick="switchStageView('wayback')">Wayback</button>
-          <button class="theme-btn" id="stage-btn-media" onclick="switchStageView('media')">Media Player</button>
-          <button class="theme-btn" id="stage-btn-video" onclick="switchStageView('video')">Cloud Video</button>
+          <button class="theme-btn active" id="stage-btn-ops" onclick="switchStageView('ops')">Chat</button>
+          <button class="theme-btn" id="stage-btn-cc" onclick="switchStageView('control')">Mission Control</button>
+          <button class="theme-btn eng-only" id="stage-btn-vault" onclick="switchStageView('vault')">Carbon Vault</button>
+          <button class="theme-btn eng-only" id="stage-btn-wayback" onclick="switchStageView('wayback')">Wayback</button>
+          <button class="theme-btn eng-only" id="stage-btn-media" onclick="switchStageView('media')">Media Player</button>
+          <button class="theme-btn eng-only" id="stage-btn-video" onclick="switchStageView('video')">Cloud Video</button>
           <button class="theme-btn" id="stage-btn-hf" onclick="switchStageView('hf')" style="display:none;">HF Models</button>
         </div>
+        <button class="btn-clear" id="btn-eng-mode" onclick="toggleEngineeringMode()" title="Show or hide full engineering tabs (Carbon Vault, Wayback, Media Player, Cloud Video, Command Deck, DevCloud)" aria-pressed="false">Advanced</button>
         <div class="settings-wrap">
           <button class="btn-clear" id="btn-settings-menu" onclick="toggleSettingsMenu()" aria-expanded="false" aria-controls="settings-popover">Settings</button>
           <div class="settings-popover" id="settings-popover" role="menu">
@@ -2678,7 +3256,8 @@ STUDIO_HTML = r"""<!DOCTYPE html>
               <div class="theme-switch" role="group" aria-label="Studio Theme" style="width:100%; justify-content:space-between;">
                 <button class="theme-btn" id="theme-light" onclick="setStudioTheme('light')" style="flex:1;">LIGHT</button>
                 <button class="theme-btn active" id="theme-dark" onclick="setStudioTheme('dark')" style="flex:1;">DARK</button>
-                <button class="theme-btn" id="theme-purple" onclick="setStudioTheme('purple')" style="flex:1;">PURPLE GLASS</button>
+                <button class="theme-btn" id="theme-arena" onclick="setStudioTheme('arena')" style="flex:1;">ARENA</button>
+                <button class="theme-btn" id="theme-purple" onclick="setStudioTheme('purple')" style="display:none;">PURPLE GLASS</button>
               </div>
             </div>
             <div class="settings-section">
@@ -2699,6 +3278,10 @@ STUDIO_HTML = r"""<!DOCTYPE html>
                 <button class="settings-tool-btn" onclick="toggleSettingsMenu(false); openFrankHub();">
                   <span>FrankHub &amp; EWC Audit</span>
                   <span class="kbd-hint">Frank</span>
+                </button>
+                <button class="settings-tool-btn" onclick="toggleSettingsMenu(false); toggleFrankWarden(true);">
+                  <span>Cartoon Frank (Crossing Guard)</span>
+                  <span class="kbd-hint">K6-2</span>
                 </button>
               </div>
             </div>
@@ -2730,10 +3313,11 @@ STUDIO_HTML = r"""<!DOCTYPE html>
 
     <section class="cc-wrap" id="control-centre-stage">
       <!-- TIER 0: Command Deck ("Operate AI, not Ask AI") -->
-      <div class="cc-card" id="cc-command-deck" style="padding:10px 14px; background:var(--bg-rail); border-color:var(--border-accent);">
+      <div class="cc-card eng-only" id="cc-command-deck" style="padding:10px 14px; background:var(--bg-rail); border-color:var(--border-accent);">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <span class="cc-title" style="font-size:11px; letter-spacing:0.12em;">COMMAND DECK · OBSERVE · OPERATE · VERIFY</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-mini" onclick="resumeWhereILeftOff()">/resume</button>
             <button class="btn-mini" onclick="document.getElementById('ops-live-objective')?.focus()">/route</button>
             <button class="btn-mini" onclick="loadControlCentre()">/audit</button>
             <button class="btn-mini" onclick="verifyControlLedger()">/verify</button>
@@ -2744,6 +3328,34 @@ STUDIO_HTML = r"""<!DOCTYPE html>
         </div>
       </div>
 
+      <!-- TIER 0B: Where Was I? Cognitive Continuity & Re-Entry Card -->
+      <div class="cc-card" id="cc-reentry-card" style="border-color:var(--border-accent); background:var(--bg-surface);">
+        <div class="cc-card-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="cc-title" style="color:var(--text);">WHERE WAS I? · PICK UP WHERE YOU LEFT OFF</span>
+            <span class="branch-pill" id="cc-reentry-branch">branch: main</span>
+            <span class="branch-pill" id="cc-reentry-meta">Local SQLite</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-send" id="btn-cc-resume" style="height:28px; padding:0 12px;" onclick="resumeWhereILeftOff()">Resume Last Operation</button>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; font-size:12.5px;">
+          <div style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--code-bg);">
+            <div class="cc-kpi-k" style="margin-bottom:3px;">Last Active Operation</div>
+            <div id="cc-reentry-session" style="color:var(--text); font-weight:600;">No saved session yet — start an Operation in Chat</div>
+          </div>
+          <div style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--code-bg);">
+            <div class="cc-kpi-k" style="margin-bottom:3px;">Pinned Next Step (Breadcrumb)</div>
+            <div id="cc-reentry-crumb" style="color:var(--text-soft);">Drop a 5-second note below before stepping away so you never lose your place.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:2px;">
+          <input class="ws-input" id="cc-breadcrumb-input" type="text" placeholder="Bookmark your place before stepping away (Ctrl+Shift+B)..." style="flex:1; min-width:220px;" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveQuickBreadcrumb('cc-breadcrumb-input');}" />
+          <button class="btn-mini" onclick="saveQuickBreadcrumb('cc-breadcrumb-input')">Save Place</button>
+        </div>
+      </div>
+
       <!-- TIER 1: Hero Health, Active Engine, Spend & Latency Strip -->
       <div class="cc-card" style="background:var(--bg-rail); border-color:var(--border-strong);">
         <div class="cc-card-head">
@@ -2751,7 +3363,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
             <span class="cc-title" style="font-size:13px; color:var(--text);">JUPITER OPERATING CENTRE · Observe · Operate · Verify</span>
             <span class="branch-pill">SEE WHAT HAPPENS BEHIND THE ANSWER</span>
             <span class="branch-pill" id="cc-health-badge">Probing...</span>
-            <span class="branch-pill" id="cc-ledger-badge">Ledger Unverified</span>
+            <span class="branch-pill" id="cc-ledger-badge">Audit Log · Ready</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-mini" onclick="verifyControlLedger()">Verify Hash Chain</button>
@@ -2783,6 +3395,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
           <div class="cc-kpi-cell">
             <span class="cc-kpi-k">CPU Gate Latency</span>
             <span class="cc-kpi-v" id="cc-kpi-latency">0.3 ms</span>
+            <span style="font-family:var(--font-mono); font-size:10px; color:var(--green); margin-top:2px;">INSTANT · FASTER THAN AVERAGE</span>
           </div>
         </div>
       </div>
@@ -2862,7 +3475,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
       </div>
 
       <!-- TIER 2: First-Class Universal Connector ("You don't migrate. You plug in.") -->
-      <div class="cc-card" id="cc-universal-connector" style="border-color:var(--border-accent);">
+      <div class="cc-card eng-only" id="cc-universal-connector" style="border-color:var(--border-accent);">
         <div class="cc-card-head">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="cc-title">Connect Your Tools (10-Second Universal Connector)</span>
@@ -2939,7 +3552,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
       </div>
 
       <!-- TIER 3B: AMD Developer Cloud (MI300X 192GB) Tunnel & Provisioning -->
-      <div class="cc-card" id="cc-devcloud-card">
+      <div class="cc-card eng-only" id="cc-devcloud-card">
         <div class="cc-card-head">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="cc-title">AMD Developer Cloud · MI300X 192GB Tunnel (:8000)</span>
@@ -3584,8 +4197,8 @@ STUDIO_HTML = r"""<!DOCTYPE html>
       </div>
     </div>
 
-    <div class="control-centre-stage" id="media-player-stage" style="display:none;">
-      <div class="cc-card">
+    <div class="cc-wrap" id="media-player-stage" style="display:none;">
+      <div class="cc-card" style="max-width:1180px; width:100%; margin:0 auto;">
         <div class="cc-card-head">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="cc-title" style="font-size:13px; color:var(--text);">Jupiter Media Player &middot; Local Audio &amp; Video</span>
@@ -3606,10 +4219,10 @@ STUDIO_HTML = r"""<!DOCTYPE html>
           <div id="mp-now-playing" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);">Ready &middot; Select or drop a track</div>
         </div>
 
-        <div style="display:grid; grid-template-columns:minmax(260px, 1.3fr) minmax(240px, 1fr); gap:12px; align-items:start;">
+        <div style="display:grid; grid-template-columns:minmax(360px, 2.4fr) minmax(240px, 1fr); gap:16px; align-items:start;">
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <div style="position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#08090d; min-height:200px; display:flex; align-items:center; justify-content:center;">
-              <video id="mp-video-el" playsinline style="width:100%; max-height:320px; display:none; background:#000;"></video>
+            <div style="position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#08090d; min-height:280px; display:flex; align-items:center; justify-content:center;">
+              <video id="mp-video-el" playsinline style="width:100%; max-height:520px; display:none; background:#000;"></video>
               <canvas id="mp-visualizer" width="520" height="180" style="width:100%; height:180px; display:block;"></canvas>
               <audio id="mp-audio-el" crossorigin="anonymous" style="display:none;"></audio>
             </div>
@@ -3627,6 +4240,7 @@ STUDIO_HTML = r"""<!DOCTYPE html>
                 <button class="btn-mini" onclick="mpNextTrack()" title="Next">Next</button>
                 <button class="btn-mini" id="mp-shuffle-btn" onclick="mpToggleShuffle()" title="Shuffle">Shuffle: Off</button>
                 <button class="btn-mini" id="mp-repeat-btn" onclick="mpToggleRepeat()" title="Repeat">Repeat: Off</button>
+                <button class="btn-mini" id="btn-atari-mp" onclick="toggleAtariSynth()" title="Built-in zero-file 80s Atari TIA chiptune synth">80s Atari Synth: Off</button>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <span style="font-size:11px; color:var(--muted);">Vol</span>
@@ -3655,16 +4269,72 @@ STUDIO_HTML = r"""<!DOCTYPE html>
       </div>
     </div>
 
+    <!-- CARTOON FRANK: CROSSING GUARD OF AI ROUTING & THE OLD INTERNET -->
+    <aside id="frank-warden" aria-label="Frank the Routing Crossing Guard">
+      <div class="fw-bubble">
+        <div class="fw-head">
+          <div class="fw-title-wrap">
+            <span class="fw-name">FRANK · LOLLIPOP GUARD</span>
+            <span class="fw-signal-pill" id="frank-warden-signal">KERB</span>
+          </div>
+          <button class="btn-mini" style="padding:1px 7px;" onclick="toggleFrankWarden(false)" title="Tuck Frank away into corner pill">&mdash;</button>
+        </div>
+        <div class="fw-speech" id="frank-warden-speech">Hold tight! Stand behind the kerb — I wave the right model onto the bus and put the red sign up for the rubbish ones. Mind your brew.</div>
+        <div class="fw-route-line" id="frank-warden-route">K6-2 MMX · 0 MB VRAM · Crossing Clear</div>
+        <div class="fw-actions">
+          <button class="btn-mini" onclick="frankWardenOldNetLore()">Old Net Lore</button>
+          <button class="btn-mini" onclick="reclaimVramNow()">Free VRAM</button>
+          <button class="btn-mini" onclick="frankWardenSavePlace()">Save Place</button>
+          <button class="btn-mini" id="frank-warden-stop-btn" onclick="frankWardenTrafficHold()">Stop Sign</button>
+        </div>
+      </div>
+      <button class="fw-avatar-btn" onclick="frankWardenPoke()" title="Click Frank for a routing check or old-internet gem">
+        <canvas id="frank-warden-canvas" width="92" height="104"></canvas>
+        <span class="fw-shirt-tag">AMD K6-2 MMX</span>
+      </button>
+    </aside>
+
+    <button id="frank-warden-pill" onclick="toggleFrankWarden(true)" title="Summon Frank the Routing Crossing Guard">
+      <span class="fw-pill-dot" id="frank-warden-pill-dot"></span>
+      <span>FRANK · K6-2</span>
+    </button>
+
     <section class="thread-wrap" id="chat-log">
       <div class="thread-inner" id="thread-inner">
         <div class="empty-state" id="empty-state">
-          <div class="empty-badge">ROUTER FIRST · PERSONAL AI CONTROL PLANE</div>
-          <h1 class="empty-title">Jupiter Studio</h1>
+          <div class="empty-badge">JUPITER STUDIO · CHAT, COMPARE, BUILD</div>
+          <h1 class="empty-title">Run Powerful AI On Your Own Hardware</h1>
           <p class="empty-sub">
-            Frank analyzes your request, picks the best compute engine, and keeps your local VRAM free.
+            No cloud lock-in. No waiting. Run multiple models, analyse files, and compare answers side by side.
           </p>
 
-          <div class="frank-hero" id="frank-hero-card">
+          <div class="frank-hero" id="chat-reentry-card" style="margin-bottom:12px; text-align:left; border-color:var(--border-accent);">
+            <div class="frank-hero-head" style="margin-bottom:8px;">
+              <span class="frank-hero-kicker">WHERE WAS I? · <span id="chat-reentry-meta" style="color:var(--text-soft);">Local SQLite Continuity</span></span>
+              <button class="btn-send" style="height:26px; padding:0 11px; font-size:11.5px;" onclick="resumeWhereILeftOff()">Resume Last Operation</button>
+            </div>
+            <div style="font-size:12.5px; color:var(--text); font-weight:600; margin-bottom:4px;" id="chat-reentry-session">No saved session yet — type below to start your first Operation.</div>
+            <div style="font-size:12px; color:var(--text-soft); margin-bottom:8px;" id="chat-reentry-crumb">Next step: Drop a quick breadcrumb below before switching tasks or stepping away.</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input class="ws-input" id="chat-breadcrumb-input" type="text" placeholder="Bookmark where to pick up next (Ctrl+Shift+B)..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveQuickBreadcrumb('chat-breadcrumb-input');}" />
+              <button class="btn-mini" style="white-space:nowrap;" onclick="saveQuickBreadcrumb('chat-breadcrumb-input')">Save Place</button>
+            </div>
+          </div>
+
+          <div class="frank-hero" id="chat-setup-card" style="text-align:left; border-color:var(--border-strong);">
+            <div class="frank-hero-head">
+              <span class="frank-hero-kicker">ENGINES READY · <span id="setup-engine-badge" style="color:var(--accent);">Scanning...</span></span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="btn-mini" onclick="refreshSetupStatus()" style="padding:0 10px;">Detect Engines</button>
+                <button class="btn-mini" onclick="toggleModelRunHelper()" style="padding:0 10px;">Setup Guide</button>
+              </div>
+            </div>
+            <div id="setup-engine-summary" style="font-size:12px; color:var(--text-soft); line-height:1.45;">
+              Checking local servers (Ollama, Lemonade) and configured API keys...
+            </div>
+          </div>
+
+          <div class="frank-hero eng-only" id="frank-hero-card">
             <div class="frank-hero-head">
               <span class="frank-hero-kicker">FRANK ROUTER · <span id="fh-model" style="color:var(--accent);">Frank: Auto</span> · <span id="fh-intent" style="color:var(--text-soft);">Ready</span></span>
               <div style="display:flex; gap:6px; align-items:center;">
@@ -3679,21 +4349,21 @@ STUDIO_HTML = r"""<!DOCTYPE html>
           </div>
 
           <div class="starter-grid">
+            <button class="starter-card" onclick="if(!dualArenaMode) toggleDualArena(); useStarter('Compare pros, tradeoffs, and edge cases cleanly with concrete steps.');">
+              <div class="starter-k">DUAL ARENA COMPARE</div>
+              <div class="starter-t">Run two models side-by-side &amp; Challenge</div>
+            </button>
             <button class="starter-card" onclick="useStarter('Audit the MemoryOS repository architecture and highlight the highest-leverage improvements.')">
-              <div class="starter-k">ARCHITECTURE OPS</div>
-              <div class="starter-t">Audit system design &amp; bottlenecks</div>
+              <div class="starter-k">CODE &amp; SYSTEM AUDIT</div>
+              <div class="starter-t">Audit design &amp; find real bottlenecks</div>
             </button>
             <button class="starter-card" onclick="useStarter('Inspect local hardware VRAM headroom and recommend an optimal silicon allocation policy.')">
-              <div class="starter-k">SILICON TELEMETRY</div>
-              <div class="starter-t">Check VRAM &amp; compute pool health</div>
-            </button>
-            <button class="starter-card" onclick="openFrankHub(); runAntiForgettingAudit();">
-              <div class="starter-k">FRANKHUB AUDIT</div>
-              <div class="starter-t">Run live EWC anti-forgetting check</div>
+              <div class="starter-k">VRAM &amp; HARDWARE CHECK</div>
+              <div class="starter-t">Inspect GPU memory &amp; free idle VRAM</div>
             </button>
             <button class="starter-card" onclick="selectCoreFiles(); switchRailTab('workspace'); showToast('Core workspace files attached.');">
-              <div class="starter-k">WORKSPACE CONTEXT</div>
-              <div class="starter-t">Attach core repository files</div>
+              <div class="starter-k">PRIVATE FILE CONTEXT</div>
+              <div class="starter-t">Attach project files locally</div>
             </button>
           </div>
         </div>
@@ -3746,6 +4416,12 @@ STUDIO_HTML = r"""<!DOCTYPE html>
             <button class="tool-pill" id="upload-file-btn" onclick="document.getElementById('upload-file-input').click()">+ File</button>
             <button class="tool-pill" id="upload-image-btn" onclick="document.getElementById('upload-image-input').click()">+ Image</button>
             <button class="tool-pill" id="btn-arena" onclick="toggleDualArena()">Dual Arena</button>
+            <select class="tool-pill" id="arena-challenger-select" style="display:none; max-width:175px;" title="Right-column Challenger model for Dual Arena" onmousedown="syncArenaChallengerOptions()" onfocus="syncArenaChallengerOptions()">
+              <option value="">Vs: Auto Challenger</option>
+            </select>
+            <button class="tool-pill" id="btn-arena-bluff" style="display:none;" onclick="challengeArenaBluff()" title="Adversarially verify Left vs Right Dual Arena replies for hallucinations or contradictions">Challenge</button>
+            <button class="tool-pill" id="btn-arena-receipt" style="display:none;" onclick="exportArenaReceipt()" title="Copy a formatted Markdown Benchmark Receipt of the latest Dual Arena shootout">Copy Receipt</button>
+            <button class="tool-pill" id="btn-atari-arena" onclick="toggleAtariSynth()" title="Play/stop built-in 80s Atari chiptune soundtrack">80s Synth</button>
             <button class="tool-pill" id="btn-ledger-gate" onclick="toggleLedgerGateMode()" title="Require cryptographic operator approval in ImmutableLedger before executing model">Ledger Gate</button>
           </div>
 
@@ -4026,14 +4702,15 @@ function renderMarkdown(md) {
 function setStudioTheme(themeName) {
   let mode = String(themeName || "dark").toLowerCase();
   if (mode === "surprise" || mode === "purple-glass") mode = "purple";
-  if (mode === "quantum" || mode === "radeon" || mode === "atari") mode = "dark";
-  if (!["light", "dark", "purple"].includes(mode)) mode = "dark";
+  if (mode === "quantum" || mode === "radeon") mode = "dark";
+  if (mode === "atari" || mode === "yellow") mode = "arena";
+  if (!["light", "dark", "arena", "purple"].includes(mode)) mode = "dark";
 
   currentTheme = mode;
   document.documentElement.setAttribute("data-theme", mode);
   localStorage.setItem("jupiter_studio_theme", mode);
 
-  ["light", "dark", "purple"].forEach((t) => {
+  ["light", "dark", "arena", "purple"].forEach((t) => {
     const b = document.getElementById("theme-" + t);
     if (b) b.classList.toggle("active", t === mode);
   });
@@ -4059,9 +4736,11 @@ function initQuantumCanvas() {
     const step = 34;
     const baseRgb = currentTheme === "light"
       ? "0, 0, 0"
-      : currentTheme === "purple"
-        ? "192, 132, 252"
-        : "255, 255, 255";
+      : (currentTheme === "arena" || dualArenaMode)
+        ? "250, 204, 21"
+        : currentTheme === "purple"
+          ? "192, 132, 252"
+          : "255, 255, 255";
 
     for (let x = 18; x < canvas.width; x += step) {
       for (let y = 18; y < canvas.height; y += step) {
@@ -4082,8 +4761,26 @@ let currentVideoBlobUrl = null;
 
 let activeHfTask = "8gb-gguf";
 
+function toggleEngineeringMode(forceVal, announce = true) {
+  const next = typeof forceVal === "boolean" ? forceVal : !document.body.classList.contains("eng-mode");
+  document.body.classList.toggle("eng-mode", next);
+  const btn = document.getElementById("btn-eng-mode");
+  if (btn) {
+    btn.classList.toggle("active", next);
+    btn.setAttribute("aria-pressed", next ? "true" : "false");
+    btn.textContent = next ? "Advanced: On" : "Advanced";
+  }
+  try { localStorage.setItem("jupiter_studio_eng_mode", next ? "1" : "0"); } catch (_) {}
+  if (announce) {
+    showToast(next ? "Advanced Engineering views enabled" : "Clean Workbench mode enabled");
+  }
+}
+
 function switchStageView(view) {
   activeStageView = view === "control" ? "control" : (view === "vault" ? "vault" : (view === "wayback" ? "wayback" : (view === "media" ? "media" : (view === "video" ? "video" : (view === "hf" ? "hf" : "ops")))));
+  if ((activeStageView === "vault" || activeStageView === "wayback" || activeStageView === "media" || activeStageView === "video") && !document.body.classList.contains("eng-mode")) {
+    toggleEngineeringMode(true, false);
+  }
   const isOps = activeStageView === "ops";
   const isVault = activeStageView === "vault";
   const isWayback = activeStageView === "wayback";
@@ -4121,10 +4818,16 @@ function switchStageView(view) {
     stopTelemetryPolling();
   }
   if (isVault) loadCarbonVault();
-  if (isWayback) loadWaybackStage();
+  if (isWayback) {
+    loadWaybackStage();
+    if (typeof frankWardenReact === "function") {
+      frankWardenReact("tea", "Now you're talking — 2004 HTML, guestbooks, and lost MP3s. Proper internet.", "Wayback Time Machine · Old Net Mode");
+    }
+  }
   if (isMedia) initMediaPlayerStage();
   if (isVideo) loadCloudVideoStage();
   if (isHf) loadHfHubStage();
+  document.body.classList.toggle("stage-ops", isOps);
   mpUpdateMiniPlayerVisibility();
 }
 
@@ -4156,7 +4859,9 @@ function mpUpdateMiniPlayerVisibility() {
   const bar = document.getElementById("mini-player-bar");
   if (!bar) return;
   const hasTrack = mpState.index >= 0 && mpState.index < mpState.queue.length;
-  bar.style.display = hasTrack && activeStageView !== "media" ? "flex" : "none";
+  const showMini = hasTrack && activeStageView !== "media";
+  bar.style.display = showMini ? "flex" : "none";
+  document.body.classList.toggle("mini-player-open", showMini);
 }
 
 function mpEnsureVisualizer(mediaEl) {
@@ -5433,23 +6138,35 @@ async function loadControlCentre() {
     if (hRes.ok) {
       const h = await hRes.json();
       const hb = document.getElementById("cc-health-badge");
-      if (hb) hb.textContent = `${String(h.status || "healthy").toUpperCase()} · ${Math.round(h.latency_ms || 0)} ms`;
+      if (hb) hb.textContent = `${h.status === "healthy" ? "OPERATIONAL" : String(h.status || "healthy").toUpperCase()} · ${Math.round(h.latency_ms || 0)} ms`;
       const lb = document.getElementById("cc-ledger-badge");
       const led = h.subsystems?.ledger || {};
-      if (lb) lb.textContent = `${led.valid ? "LEDGER VALID" : "LEDGER ALERT"} · ${Number(led.event_count || 0)} events`;
+      if (lb) lb.textContent = led.valid ? `Audit Log · ${Number(led.event_count || 0)} recorded actions` : `Audit Log · Check Needed (${Number(led.event_count || 0)})`;
       const kpiH = document.getElementById("cc-kpi-health");
       const openBreakers = (Array.isArray(h.breakers) ? h.breakers : []).filter((b) => String(b.state || "").toUpperCase() === "OPEN").length;
       const provOnline = Array.isArray(h.subsystems?.providers?.online) ? h.subsystems.providers.online.length : 0;
-      let healthScore = 0;
-      const ptsLedger = led.valid ? 30 : 0;
-      const ptsPlane = String(h.status || "").toLowerCase() === "healthy" ? 25 : 0;
-      const ptsProv = provOnline > 0 ? 25 : 10;
-      const ptsBrk = Math.max(0, 20 - openBreakers * 5);
-      healthScore = ptsLedger + ptsPlane + ptsProv + ptsBrk;
-      const band = healthScore >= 85 ? "GREEN" : (healthScore >= 60 ? "AMBER" : "RED");
-      if (kpiH) kpiH.textContent = `${healthScore} / 100 · ${band}`;
+      const issues = [];
+      if (!led.valid) {
+        issues.push(led.broken_seq ? `Ledger mismatch at #${led.broken_seq}` : "Ledger verification needed");
+      }
+      if (openBreakers > 0) {
+        issues.push(`${openBreakers} provider breaker${openBreakers === 1 ? "" : "s"} paused`);
+      }
+      if (kpiH) {
+        if (issues.length === 0) {
+          kpiH.textContent = "Stable";
+          kpiH.style.color = "var(--green)";
+        } else {
+          kpiH.textContent = "Attention Needed";
+          kpiH.style.color = "var(--amber)";
+        }
+      }
       const kpiHb = document.getElementById("cc-kpi-health-breakdown");
-      if (kpiHb) kpiHb.textContent = `Ledger ${ptsLedger}/30 · Plane ${ptsPlane}/25 · Prov ${ptsProv}/25 · Brk ${ptsBrk}/20`;
+      if (kpiHb) {
+        kpiHb.textContent = issues.length === 0
+          ? `No action required · ${provOnline} provider${provOnline === 1 ? "" : "s"} ready`
+          : `${issues.length} issue${issues.length === 1 ? "" : "s"}: ${issues.join(" · ")}`;
+      }
       const capProv = document.getElementById("cap-provider");
       if (capProv) capProv.textContent = provOnline > 0 ? `${provOnline} ONLINE · GREEN` : "LOCAL ONLY · AMBER";
       const capMod = document.getElementById("cap-model");
@@ -5459,7 +6176,10 @@ async function loadControlCentre() {
       const selEl = document.getElementById("target-selector");
       if (kpiM && selEl) kpiM.textContent = selEl.value || "auto:d3";
       const kpiL = document.getElementById("cc-kpi-latency");
-      if (kpiL) kpiL.textContent = formatLedgerLatency(h.latency_ms || 0);
+      const gateTxt = document.getElementById("pol-gate")?.textContent || "";
+      if (kpiL) {
+        kpiL.textContent = gateTxt && gateTxt !== "HYDRA" && gateTxt !== "--" ? gateTxt : "0.3 ms";
+      }
 
       const bBody = document.getElementById("cc-breakers-body");
       if (bBody) {
@@ -6728,6 +7448,18 @@ function updateFrankPresentation(pred, spec, pulse = false) {
     }
   }
 
+  if (typeof frankWardenReact === "function") {
+    if (hasIntent) {
+      const mode = intentKey === "vram_reclaim" ? "stop" : (intentKey === "memory_pin" ? "note" : "go");
+      const line = intentKey === "vram_reclaim"
+        ? "Standing room only on your 3070! Wait behind the kerb, I'll clear the deck."
+        : (isLocal
+          ? `Keeping this one local on ${modelName}. No need to catch the motorway bus.`
+          : `Ding-ding! ${intentLabel} coming through — waving ${modelName} past, 3070 stays clear.`);
+      frankWardenReact(mode, line, `${intentLabel} (${pct}%) -> ${modelName} (${latText})`);
+    }
+  }
+
   if (pulse && stripEl) {
     stripEl.classList.remove("frank-pulse");
     void stripEl.offsetWidth;
@@ -6815,6 +7547,102 @@ async function loadFrankStatus() {
   } catch (_) {}
 }
 
+let cachedReentrySessions = [];
+let cachedReentryFacts = [];
+
+function renderWhereWasICards() {
+  const branchTxt = document.getElementById("ws-branch")?.textContent || "main";
+  const brPill = document.getElementById("cc-reentry-branch");
+  if (brPill) brPill.textContent = `branch: ${branchTxt}`;
+
+  let sessText = "No saved session yet — start an Operation in Chat.";
+  let metaText = "Local SQLite";
+  if (typeof ledgerDemoMode !== "undefined" && ledgerDemoMode) {
+    sessText = "Jupiter Studio v2.3 Release Prep (4 msg · 12m ago)";
+    metaText = "Demo Safe";
+  } else if (cachedReentrySessions.length > 0) {
+    const s = cachedReentrySessions[0];
+    const rel = formatRelativeIso(s.updated_at || s.created_at) || "saved";
+    sessText = `${s.title || "Studio Operation"} (${Number(s.message_count || 0)} msg · ${rel})`;
+    metaText = `Updated ${rel}`;
+  }
+
+  let crumbText = "Drop a 5-second note below before stepping away so you never lose your place.";
+  if (typeof ledgerDemoMode !== "undefined" && ledgerDemoMode) {
+    crumbText = "Next step: Wire checkout link into docs/pro.html and record 3-minute RJMedia walkthrough.";
+  } else if (cachedReentryFacts.length > 0) {
+    const bc = cachedReentryFacts.find((f) => String(f.topic || "").toLowerCase() === "breadcrumb") || cachedReentryFacts[0];
+    if (bc && bc.content) {
+      crumbText = `[${bc.topic || "note"}] ${bc.content}`;
+    }
+  }
+
+  ["cc-reentry-session", "chat-reentry-session"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = sessText;
+  });
+  ["cc-reentry-crumb", "chat-reentry-crumb"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = crumbText;
+  });
+  ["cc-reentry-meta", "chat-reentry-meta"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = metaText;
+  });
+}
+
+async function saveQuickBreadcrumb(inputId) {
+  const inp = document.getElementById(inputId || "chat-breadcrumb-input") || document.getElementById("cc-breadcrumb-input");
+  const content = String(inp?.value || "").trim();
+  if (!content) {
+    showToast("Type a short note of where to pick up next");
+    inp?.focus();
+    return;
+  }
+  try {
+    const res = await fetch("/api/memory/remember", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: "breadcrumb", content }),
+    });
+    if (res.ok) {
+      if (inp) inp.value = "";
+      showToast("Saved your place to local SQLite", "recv");
+      if (typeof frankWardenReact === "function") {
+        frankWardenReact("note", "Saved your seat by the window! Off you go and stick the kettle on.", "Saved Place -> QuietAdvisorDB.sqlite");
+      }
+      await loadMemoryVault();
+    } else {
+      showToast("Could not save breadcrumb", "err");
+    }
+  } catch (_) {
+    showToast("Could not save breadcrumb", "err");
+  }
+}
+
+async function resumeWhereILeftOff() {
+  switchStageView("ops");
+  if (cachedReentrySessions.length > 0) {
+    const targetSession = cachedReentrySessions[0];
+    await openSession(targetSession.id);
+    const bc = cachedReentryFacts.find((f) => String(f.topic || "").toLowerCase() === "breadcrumb") || cachedReentryFacts[0];
+    if (bc && bc.content) {
+      showToast(`Resumed · Next: ${String(bc.content).slice(0, 64)}`, "recv");
+      if (typeof frankWardenReact === "function") {
+        frankWardenReact("go", "There you are. Kept your lane open and your next note on top. Right, carry on.", `Resumed: ${String(targetSession.title || "Operation").slice(0, 32)}`);
+      }
+    } else {
+      showToast(`Resumed: ${targetSession.title || "Last Operation"}`, "recv");
+      if (typeof frankWardenReact === "function") {
+        frankWardenReact("go", "Found your old thread in SQLite. Better than digging through 40 browser tabs.", `Resumed: ${String(targetSession.title || "Operation").slice(0, 32)}`);
+      }
+    }
+  } else {
+    showToast("Ready in Chat — send a prompt to start your first Operation");
+    document.getElementById("prompt-input")?.focus();
+  }
+}
+
 async function loadMemoryVault() {
   const listEl = document.getElementById("memory-fact-list");
   if (!listEl) return;
@@ -6828,6 +7656,8 @@ async function loadMemoryVault() {
     if (whEl) whEl.textContent = `${Number(s.estimated_wh_saved || 0).toFixed(2)} Wh`;
     if (ewcEl) ewcEl.textContent = `${Number(s.episodes_count || 0)} ep`;
     const facts = Array.isArray(data.facts) ? data.facts : [];
+    cachedReentryFacts = facts;
+    renderWhereWasICards();
     if (!facts.length) {
       listEl.innerHTML = `<div style="padding:14px 8px; color:var(--muted); font-size:12px;">No persistent memories pinned yet. Pin rules or hardware preferences so models never forget them across threads.</div>`;
       return;
@@ -6855,6 +7685,9 @@ async function reclaimVramNow() {
     const d = await res.json();
     const unloaded = Array.isArray(d.unloaded_models) && d.unloaded_models.length ? ` (Unloaded ${d.unloaded_models.join(", ")})` : "";
     showToast(`Reclaimed ${d.vram_freed_mb || 0} MB VRAM · ${d.ram_freed_mb || 0} MB RAM${unloaded}`);
+    if (typeof frankWardenReact === "function") {
+      frankWardenReact("go", `Swept the depot! Freed ${d.vram_freed_mb || 0} MB VRAM and ${d.ram_freed_mb || 0} MB RAM. All clear!`, "Crossing Clear · VRAM Reclaimed");
+    }
     loadStatus();
     loadMemoryVault();
   } catch (_) {
@@ -6988,6 +7821,8 @@ async function loadSessions() {
       renderSentFilesArchive(data.sent_files);
     }
     const sessions = Array.isArray(data.sessions) ? data.sessions : [];
+    cachedReentrySessions = sessions;
+    renderWhereWasICards();
     if (!sessions.length) {
       listEl.innerHTML = `<div style="padding:18px 10px; color:var(--muted); font-size:12px;">No saved sessions yet. Send a prompt to begin a persistent thread.</div>`;
       return;
@@ -7032,6 +7867,18 @@ function clearThreadDom() {
       <p class="empty-sub">
         Zero-VRAM cloud-first cascade across AMD Token Lab, NVIDIA Brev, Lemonade Server, and Ollama — backed by persistent SQLite sessions and pre-send speculative routing.
       </p>
+      <div class="frank-hero" id="chat-reentry-card" style="margin-bottom:12px; text-align:left; border-color:var(--border-accent);">
+        <div class="frank-hero-head" style="margin-bottom:8px;">
+          <span class="frank-hero-kicker">WHERE WAS I? · <span id="chat-reentry-meta" style="color:var(--text-soft);">Local SQLite Continuity</span></span>
+          <button class="btn-send" style="height:26px; padding:0 11px; font-size:11.5px;" onclick="resumeWhereILeftOff()">Resume Last Operation</button>
+        </div>
+        <div style="font-size:12.5px; color:var(--text); font-weight:600; margin-bottom:4px;" id="chat-reentry-session">No saved session yet — type below to start your first Operation.</div>
+        <div style="font-size:12px; color:var(--text-soft); margin-bottom:8px;" id="chat-reentry-crumb">Next step: Drop a quick breadcrumb below before switching tasks or stepping away.</div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input class="ws-input" id="chat-breadcrumb-input" type="text" placeholder="Bookmark where to pick up next (Ctrl+Shift+B)..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveQuickBreadcrumb('chat-breadcrumb-input');}" />
+          <button class="btn-mini" style="white-space:nowrap;" onclick="saveQuickBreadcrumb('chat-breadcrumb-input')">Save Place</button>
+        </div>
+      </div>
       <div class="starter-grid">
         <button class="starter-card" onclick="useStarter('Audit the MemoryOS repository architecture and highlight the highest-leverage improvements.')">
           <div class="starter-k">ARCHITECTURE</div>
@@ -7052,6 +7899,7 @@ function clearThreadDom() {
       </div>
     </div>
   `;
+  renderWhereWasICards();
 }
 
 function dismissEmptyState() {
@@ -7503,8 +8351,44 @@ async function loadModels(verifyKeys = false) {
         }
       });
     }
+    updateSetupReadinessCard(data);
+    syncArenaChallengerOptions();
     updateModelRunHelper();
   } catch (_) {}
+}
+
+function updateSetupReadinessCard(data) {
+  const badge = document.getElementById("setup-engine-badge");
+  const summary = document.getElementById("setup-engine-summary");
+  if (!badge || !summary || !data) return;
+  const prov = data.providers || {};
+  const readyNames = [];
+  for (const [k, info] of Object.entries(prov)) {
+    if (k === "auto" || k === "studio") continue;
+    if (info && info.ready) {
+      readyNames.push(info.label || k);
+    }
+  }
+  const oCount = Array.isArray(data.ollama_installed) ? data.ollama_installed.length : 0;
+  const lCount = Array.isArray(data.lemonade_installed) ? data.lemonade_installed.length : 0;
+  const localTxt = [];
+  if (oCount > 0) localTxt.push(`Ollama (${oCount} model${oCount === 1 ? "" : "s"})`);
+  if (lCount > 0) localTxt.push(`Lemonade (${lCount})`);
+  if (readyNames.length > 0) {
+    badge.textContent = `${readyNames.length} Connected`;
+    badge.style.color = "var(--green)";
+    const localNote = localTxt.length ? ` Local: ${localTxt.join(", ")}.` : "";
+    summary.textContent = `Ready backends: ${readyNames.join(", ")}.${localNote} Pick any target above or use Frank: Auto (0 MB local VRAM when offloaded).`;
+  } else {
+    badge.textContent = "Offline Only (Frank-v1)";
+    badge.style.color = "var(--amber)";
+    summary.textContent = "No external API keys or local Ollama models detected yet. Start Ollama locally (`ollama serve`) or add a free API key (Gemini, Groq, NVIDIA NIM, or Token Lab) in .env, then click Detect Engines.";
+  }
+}
+
+async function refreshSetupStatus() {
+  await loadModels(true);
+  showToast("Engine scan complete");
 }
 
 async function loadStatus() {
@@ -7530,6 +8414,15 @@ async function loadStatus() {
     }
     if (hwVramEl) {
       hwVramEl.textContent = `${usedMb} / ${totalMb} MB${suffix} (${utilPct}% Load)`;
+    }
+    const cockpitVramEl = document.getElementById("cockpit-vram-pill");
+    if (cockpitVramEl) {
+      if (totalMb > 0) {
+        const freeGb = Math.max(0, (totalMb - usedMb) / 1024).toFixed(1);
+        cockpitVramEl.textContent = `VRAM: ${freeGb} GB Free (${utilPct}%)`;
+      } else {
+        cockpitVramEl.textContent = "VRAM: 0 MB Used · CPU Gate";
+      }
     }
     if (barEl) {
       const pct = totalMb > 0 ? Math.min(100, Math.round((usedMb / totalMb) * 100)) : 4;
@@ -7785,7 +8678,9 @@ function getPaletteEntries() {
   entries.push({ label: "Toggle Composer Ledger HITL Gate", group: "Action", action: () => toggleLedgerGateMode() });
   entries.push({ label: "Theme: LIGHT", group: "Theme", action: () => setStudioTheme("light") });
   entries.push({ label: "Theme: DARK", group: "Theme", action: () => setStudioTheme("dark") });
+  entries.push({ label: "Theme: ARENA (Yellow / White / Black)", group: "Theme", action: () => setStudioTheme("arena") });
   entries.push({ label: "Theme: PURPLE GLASS (2030 CSS Showcase)", group: "Theme", action: () => setStudioTheme("purple") });
+  entries.push({ label: "Toggle 80s Atari Chiptune Synth", group: "Media", action: () => toggleAtariSynth() });
   return entries;
 }
 
@@ -7819,6 +8714,18 @@ document.addEventListener("keydown", (ev) => {
     const back = document.getElementById("cmd-backdrop");
     if (back && back.classList.contains("open")) closeCommandPalette();
     else openCommandPalette();
+  } else if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key.toLowerCase() === "b") {
+    ev.preventDefault();
+    const targetInp = activeStageView === "ops"
+      ? (document.getElementById("chat-breadcrumb-input") || document.getElementById("mem-content-input"))
+      : document.getElementById("cc-breadcrumb-input");
+    if (targetInp) {
+      targetInp.focus();
+      showToast("Bookmark your place — press Enter to save");
+    } else {
+      openFrankHub();
+      setTimeout(() => document.getElementById("mem-content-input")?.focus(), 40);
+    }
   }
 });
 
@@ -8576,11 +9483,166 @@ async function resolveThreadLedgerGate(opId, decision, btnEl) {
   }
 }
 
+function syncArenaChallengerOptions() {
+  const primarySel = document.getElementById("target-selector");
+  const chalSel = document.getElementById("arena-challenger-select");
+  if (!primarySel || !chalSel) return;
+  const prev = chalSel.value || "";
+  const primaryVal = primarySel.value || "auto:d3";
+  const opts = Array.from(primarySel.options || []).filter((o) => o.value && !o.disabled);
+  chalSel.innerHTML = "";
+  const autoOpt = document.createElement("option");
+  autoOpt.value = "";
+  autoOpt.textContent = "Vs: Auto Challenger";
+  chalSel.appendChild(autoOpt);
+  for (const o of opts) {
+    const opt = document.createElement("option");
+    opt.value = o.value;
+    opt.textContent = `Vs: ${o.textContent || o.value}`;
+    if (o.value === primaryVal) opt.disabled = true;
+    chalSel.appendChild(opt);
+  }
+  if (prev && Array.from(chalSel.options).some((o) => o.value === prev && !o.disabled)) {
+    chalSel.value = prev;
+  } else {
+    chalSel.value = "";
+  }
+}
+
 function toggleDualArena() {
   dualArenaMode = !dualArenaMode;
   const btn = document.getElementById("btn-arena");
+  const chalSel = document.getElementById("arena-challenger-select");
+  const bluffBtn = document.getElementById("btn-arena-bluff");
+  const receiptBtn = document.getElementById("btn-arena-receipt");
   if (btn) btn.classList.toggle("arena-active", dualArenaMode);
-  showToast(dualArenaMode ? "Dual Arena armed" : "Single-stream mode");
+  if (chalSel) {
+    syncArenaChallengerOptions();
+    chalSel.style.display = dualArenaMode ? "inline-flex" : "none";
+  }
+  if (bluffBtn) {
+    bluffBtn.style.display = dualArenaMode ? "inline-flex" : "none";
+  }
+  if (receiptBtn) {
+    receiptBtn.style.display = dualArenaMode ? "inline-flex" : "none";
+  }
+  document.body.classList.toggle("arena-armed", dualArenaMode);
+  showToast(dualArenaMode ? "Dual Arena armed (Yellow / White / Black)" : "Single-stream mode");
+  if (typeof frankWardenReact === "function") {
+    if (dualArenaMode) {
+      frankWardenReact("go", "Dual Arena lit up — Yellow, White, Black. Pick your Challenger or hit Challenge to call out any bluff.", "Dual Arena Armed · 0 MB VRAM");
+    } else {
+      frankWardenReact("tea", "Back to single-lane traffic. Much quieter.", "Single-Stream Mode");
+    }
+  }
+}
+
+function getArenaScoreboard() {
+  try {
+    const raw = localStorage.getItem("jupiter_arena_wins");
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function recordArenaWin(modelLabel) {
+  const key = String(modelLabel || "Model").trim() || "Model";
+  const board = getArenaScoreboard();
+  board[key] = Number(board[key] || 0) + 1;
+  try { localStorage.setItem("jupiter_arena_wins", JSON.stringify(board)); } catch (_) {}
+  return board[key];
+}
+
+let atariSynthState = { running: false, ctx: null, timer: null, step: 0, noiseBuf: null };
+
+function toggleAtariSynth() {
+  const mpBtn = document.getElementById("btn-atari-mp");
+  const arBtn = document.getElementById("btn-atari-arena");
+  if (atariSynthState.running) {
+    atariSynthState.running = false;
+    if (atariSynthState.timer) {
+      clearInterval(atariSynthState.timer);
+      atariSynthState.timer = null;
+    }
+    try { if (atariSynthState.ctx) atariSynthState.ctx.close(); } catch (_) {}
+    atariSynthState.ctx = null;
+    atariSynthState.noiseBuf = null;
+    if (mpBtn) mpBtn.textContent = "80s Atari Synth: Off";
+    if (arBtn) arBtn.classList.remove("arena-active");
+    showToast("80s Atari Synth stopped");
+    return;
+  }
+
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { showToast("WebAudio unavailable in this browser", "err"); return; }
+    const ctx = new AC();
+    const nLen = Math.floor(ctx.sampleRate * 0.08);
+    const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
+    const ch = nBuf.getChannelData(0);
+    for (let i = 0; i < nLen; i++) ch[i] = Math.random() * 2 - 1;
+
+    atariSynthState = { running: true, ctx, timer: null, step: 0, noiseBuf: nBuf };
+    const leadHz = [261.63, 329.63, 392.00, 329.63, 440.00, 523.25, 659.25, 523.25, 392.00, 493.88, 587.33, 493.88, 349.23, 440.00, 523.25, 440.00];
+    const bassHz = [65.41, 65.41, 65.41, 65.41, 55.00, 55.00, 55.00, 55.00, 49.00, 49.00, 49.00, 49.00, 43.65, 43.65, 43.65, 43.65];
+
+    const playStep = () => {
+      if (!atariSynthState.running || !atariSynthState.ctx) return;
+      const c = atariSynthState.ctx;
+      const now = c.currentTime;
+      const i = atariSynthState.step % 16;
+      atariSynthState.step += 1;
+
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(leadHz[i], now);
+      g.gain.setValueAtTime(0.035, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+
+      if (i % 2 === 0) {
+        const bOsc = c.createOscillator();
+        const bG = c.createGain();
+        bOsc.type = "triangle";
+        bOsc.frequency.setValueAtTime(bassHz[i], now);
+        bG.gain.setValueAtTime(0.05, now);
+        bG.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        bOsc.connect(bG);
+        bG.connect(c.destination);
+        bOsc.start(now);
+        bOsc.stop(now + 0.23);
+      }
+
+      if (i % 4 === 2 && atariSynthState.noiseBuf) {
+        const src = c.createBufferSource();
+        src.buffer = atariSynthState.noiseBuf;
+        const nG = c.createGain();
+        nG.gain.setValueAtTime(0.028, now);
+        nG.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        src.connect(nG);
+        nG.connect(c.destination);
+        src.start(now);
+      }
+      quantumPulse = 0.45;
+    };
+
+    playStep();
+    atariSynthState.timer = setInterval(playStep, 180);
+    if (mpBtn) mpBtn.textContent = "80s Atari Synth: ON";
+    if (arBtn) arBtn.classList.add("arena-active");
+    showToast("80s Atari TIA Synth playing (0 MB VRAM)");
+    if (typeof frankWardenReact === "function") {
+      frankWardenReact("go", "Atari TIA square waves on CPU — takes me right back to loading cassettes on Saturday morning.", "80s Atari Synth · Live WebAudio");
+    }
+  } catch (err) {
+    showToast("Could not start Atari Synth", "err");
+  }
 }
 
 function setRunningState(running) {
@@ -8617,6 +9679,10 @@ function parseSseBlock(block) {
 }
 
 function pickArenaChallenger(primary) {
+  const chalSel = document.getElementById("arena-challenger-select");
+  if (chalSel && chalSel.value && chalSel.value !== primary) {
+    return chalSel.value;
+  }
   const sel = document.getElementById("target-selector");
   if (!sel) return primary;
   const enabled = Array.from(sel.options)
@@ -8624,6 +9690,73 @@ function pickArenaChallenger(primary) {
     .map((o) => o.value);
   const preferred = enabled.find((v) => v !== "studio:frank");
   return preferred || enabled[0] || primary;
+}
+
+async function challengeArenaBluff() {
+  const grids = document.querySelectorAll("#thread-inner .arena-grid");
+  const lastGrid = grids.length ? grids[grids.length - 1] : null;
+  if (!lastGrid) {
+    showToast("Send a Dual Arena prompt first, then click Challenge to bluff-check both answers.", "err");
+    return;
+  }
+  const leftMeta = (lastGrid.querySelector('[data-side="left"] [data-role="meta"]')?.textContent || "Left Model").trim();
+  const rightMeta = (lastGrid.querySelector('[data-side="right"] [data-role="meta"]')?.textContent || "Right Challenger").trim();
+  const leftText = (lastGrid.querySelector('[data-side="left"] [data-role="content"]')?.innerText || "").trim();
+  const rightText = (lastGrid.querySelector('[data-side="right"] [data-role="content"]')?.innerText || "").trim();
+  if ((!leftText || leftText === "Waiting for stream...") && (!rightText || rightText === "Waiting for challenger...")) {
+    showToast("Wait for the Dual Arena replies before running a bluff check.", "err");
+    return;
+  }
+  const clip = (s) => s.length > 2600 ? (s.slice(0, 2600) + "\n...[truncated]") : s;
+  const promptInput = document.getElementById("prompt-input");
+  if (!promptInput) return;
+  promptInput.value = [
+    "DUAL ARENA BLUFF CHECK — Adversarial Verification:",
+    `Compare LEFT (${leftMeta}) vs RIGHT (${rightMeta}).`,
+    "1. Flag any hallucinated APIs, unsupported claims, or silent gaps in each reply.",
+    "2. Identify contradictions between LEFT and RIGHT and verify which claim holds up.",
+    "3. Give a direct verdict on which reply is safe to ship.",
+    "",
+    `=== LEFT (${leftMeta}) ===`,
+    clip(leftText || "(No reply)"),
+    "",
+    `=== RIGHT (${rightMeta}) ===`,
+    clip(rightText || "(No reply)")
+  ].join("\n");
+  await sendPromptSingle();
+}
+
+function exportArenaReceipt() {
+  const grids = document.querySelectorAll("#thread-inner .arena-grid");
+  const lastGrid = grids.length ? grids[grids.length - 1] : null;
+  if (!lastGrid) {
+    showToast("Run a Dual Arena comparison first to export a benchmark receipt.", "err");
+    return;
+  }
+  const leftMeta = (lastGrid.querySelector('[data-side="left"] [data-role="meta"]')?.textContent || "Left Model").trim();
+  const rightMeta = (lastGrid.querySelector('[data-side="right"] [data-role="meta"]')?.textContent || "Right Challenger").trim();
+  const leftText = (lastGrid.querySelector('[data-side="left"] [data-role="content"]')?.innerText || "").trim();
+  const rightText = (lastGrid.querySelector('[data-side="right"] [data-role="content"]')?.innerText || "").trim();
+  const vramBadge = (document.getElementById("cockpit-vram-pill")?.textContent || "VRAM: 0 MB Used").trim();
+  const clip = (s) => s.length > 600 ? (s.slice(0, 600) + "...") : s;
+  const stamp = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+  const md = [
+    "### Jupiter Studio · Dual Arena Glass-Box Receipt",
+    `- **Timestamp:** ${stamp}`,
+    `- **Hardware Headroom:** ${vramBadge}`,
+    `- **Left Lane:** \`${leftMeta}\``,
+    `- **Right Lane:** \`${rightMeta}\``,
+    "",
+    "**Left Excerpt:**",
+    `> ${clip(leftText || "(pending)").replace(/\n+/g, "\n> ")}`,
+    "",
+    "**Right Excerpt:**",
+    `> ${clip(rightText || "(pending)").replace(/\n+/g, "\n> ")}`,
+    "",
+    "*Generated locally via Jupiter Studio (£24 one-time · Zero cloud lock-in)*"
+  ].join("\n");
+  copyToClipboard(md);
+  showToast("Dual Arena Benchmark Receipt copied to clipboard!");
 }
 
 async function sendPromptSingle() {
@@ -8776,17 +9909,29 @@ async function sendPromptSingle() {
           loadSessions();
         }
         notifyMessageEvent("recv", finalModel, formatLatencyMs(ms));
+        if (typeof frankWardenReact === "function") {
+          frankWardenReact("go", `Cleared the crossing in ${formatLatencyMs(ms)}. Proper job.`, `${finalModel} · ${formatLatencyMs(ms)}`);
+        }
         doneFlag = true;
       } else if (ev === "error") {
         metaEl.className = "meta-tag meta-error";
-        metaEl.textContent = "ERROR";
-        contentEl.innerHTML = `<span style="color:var(--red); font-family:var(--font-mono);">${escapeHtml(p.error || "Unknown error")}</span>`;
+        metaEl.textContent = acc ? `${modelLabel} · Interrupted` : "ERROR";
+        const errNote = `<div style="margin-top:10px; padding:8px 10px; border-radius:8px; border:1px solid var(--red); background:rgba(255,42,95,0.08); color:var(--red); font-family:var(--font-mono); font-size:11.5px;">${escapeHtml(p.error || "Unknown error")}</div>`;
+        if (acc) {
+          contentEl.style.color = "";
+          contentEl.innerHTML = renderMarkdown(acc) + errNote;
+        } else {
+          contentEl.innerHTML = errNote;
+        }
         if (p.session_id) {
           activeSessionId = p.session_id;
           try { localStorage.setItem("jupiter_studio_active_session", activeSessionId); } catch (_) {}
           loadSessions();
         }
         notifyMessageEvent("err", "Message error", p.error || "Request failed");
+        if (typeof frankWardenReact === "function") {
+          frankWardenReact("stop", "Hold it — traffic's blocked. Read the red sign, I'm not making up an excuse for it.", String(p.error || "Route failed").slice(0, 48));
+        }
         loadModels(false);
         doneFlag = true;
       }
@@ -8805,6 +9950,18 @@ async function sendPromptSingle() {
       scrollThreadBottom();
     }
     if (!doneFlag && buf.trim()) handlePart(buf);
+    if (!doneFlag && !gatedPaused) {
+      metaEl.className = "meta-tag meta-error";
+      metaEl.textContent = `${modelLabel} · Interrupted`;
+      if (!acc) {
+        contentEl.style.color = "";
+        contentEl.innerHTML = `<span style="color:var(--red); font-family:var(--font-mono);">Stream closed before completion (Interrupted)</span>`;
+      }
+      notifyMessageEvent("err", modelLabel, "Interrupted");
+      if (typeof frankWardenReact === "function") {
+        frankWardenReact("stop", "Hold tight — line snapped mid-sentence! Kept what arrived so you can see the wreck.", `${modelLabel} · Interrupted`);
+      }
+    }
     try { await reader.cancel(); } catch (_) {}
   } catch (e) {
     if (e && e.name === "AbortError") {
@@ -8933,15 +10090,25 @@ async function sendPromptArena() {
           notifyMessageEvent("recv", winnerLabel, formatLatencyMs(ms));
           keepBtn.style.display = "inline-block";
           keepBtn.onclick = () => {
+            const totalWins = recordArenaWin(winnerLabel);
             chatHistory.push({ role: "user", content: text });
             chatHistory.push({ role: "assistant", content: acc });
-            aMsg.innerHTML = `<span class="meta-tag meta-local">✓ ARENA WINNER: ${escapeHtml(winnerLabel)} (${ms} ms)</span><div class="md-body">${renderMarkdown(acc)}</div>`;
+            aMsg.innerHTML = `<span class="meta-tag meta-local">✓ ARENA WINNER: ${escapeHtml(winnerLabel)} (${ms} ms · ${totalWins} win${totalWins === 1 ? "" : "s"})</span><div class="md-body">${renderMarkdown(acc)}</div>`;
+            if (typeof frankWardenReact === "function") {
+              frankWardenReact("go", `Not 'arf! ${winnerLabel} took that crossing cleanly (${totalWins} win${totalWins === 1 ? "" : "s"}), you see.`, `Arena Scoreboard · ${winnerLabel} (${totalWins})`);
+            }
           };
           doneFlag = true;
         } else if (ev === "error") {
           metaEl.className = "meta-tag meta-error";
-          metaEl.textContent = "ERROR";
-          contentEl.innerHTML = `<span style="color:var(--red); font-family:var(--font-mono);">${escapeHtml(p.error || "Unknown error")}</span>`;
+          metaEl.textContent = acc ? `${targetModel} · Interrupted` : "ERROR";
+          const errNote = `<div style="margin-top:8px; padding:6px 8px; border-radius:6px; border:1px solid var(--red); background:rgba(255,42,95,0.08); color:var(--red); font-family:var(--font-mono); font-size:11px;">${escapeHtml(p.error || "Unknown error")}</div>`;
+          if (acc) {
+            contentEl.style.color = "";
+            contentEl.innerHTML = renderMarkdown(acc) + errNote;
+          } else {
+            contentEl.innerHTML = errNote;
+          }
           doneFlag = true;
         }
       };
@@ -8959,6 +10126,14 @@ async function sendPromptArena() {
         scrollThreadBottom();
       }
       if (!doneFlag && buf.trim()) handlePart(buf);
+      if (!doneFlag) {
+        metaEl.className = "meta-tag meta-error";
+        metaEl.textContent = `${targetModel} · Interrupted`;
+        if (!acc) {
+          contentEl.style.color = "";
+          contentEl.innerHTML = `<span style="color:var(--red); font-family:var(--font-mono);">Stream closed before completion (Interrupted)</span>`;
+        }
+      }
       try { await reader.cancel(); } catch (_) {}
     } catch (e) {
       if (e && e.name === "AbortError") metaEl.textContent += " (Stopped)";
@@ -9001,12 +10176,16 @@ async function sendPrompt() {
 })();
 
 window.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("jupiter_studio_theme") || "dark";
+  const rawTheme = localStorage.getItem("jupiter_studio_theme") || "dark";
+  const savedTheme = rawTheme === "purple" ? "dark" : rawTheme;
   setStudioTheme(savedTheme);
+  const savedEng = localStorage.getItem("jupiter_studio_eng_mode");
+  toggleEngineeringMode(savedEng === "1", false);
   const savedSidebar = localStorage.getItem("jupiter_studio_sidebar_collapsed");
   const initialCollapsed = savedSidebar !== null ? savedSidebar === "1" : window.innerWidth <= 900;
   setSidebarCollapsed(initialCollapsed, false);
   initQuantumCanvas();
+  initFrankWarden();
   loadModels();
   loadStatus();
   loadWorkspaceFiles();
@@ -9016,13 +10195,340 @@ window.addEventListener("DOMContentLoaded", () => {
   loadRecoveryBanner();
   renderConnectorSnippet("cursor");
   updateSpeculativeRadar();
-  if (window.location.hash === "#ops" || window.location.hash === "#chat") switchStageView("ops");
+  if (window.location.hash === "#control") switchStageView("control");
   else if (window.location.hash === "#vault") switchStageView("vault");
   else if (window.location.hash === "#wayback") switchStageView("wayback");
   else if (window.location.hash === "#video") switchStageView("video");
-  else switchStageView("control");
+  else switchStageView("ops");
   setInterval(loadStatus, 15000);
 });
+
+/* ── CARTOON LOLLIPOP-MAN FRANK (ON THE BUSES / REG VARNEY STYLE) ─ */
+const FRANK_OLD_NET_LORE = [
+  "Not 'arf! 1998 AMD K6-2 3DNow! on Socket 7: proper working-class silicon. Runs at 0 MB VRAM, you see.",
+  "Remember GeoCities & Tripod? Half the 1999 web was one bloke's marquee tag and an under-construction GIF. Lovely.",
+  "56k dial-up taught us manners. Today's apps hang and fib about it. Not on my route — up goes the STOP sign, you see!",
+  "Wayback CDX remembers pages Google forgot in 2004. Hop over to Wayback if we're rescuing old fan sites or MP3s — not 'arf!",
+  "In 2001 you ran a whole music archive out of a Yahoo! Group and an FTP folder. No £20/month season ticket, you see.",
+  "Unlike that annoying Office paperclip, I won't ask if you're writing a letter. I just mind the kerb and save your seat.",
+  "Windows XP SP2 behaved once you turned off the balloons. That's the depot spirit I bring to routing — not 'arf!",
+  "Local 8 GB VRAM is a single-decker bridge. Wave the 30B lorries round the cloud bypass and let nimble jobs cross at home.",
+  "RealPlayer buffering at 14 KB/s in 2002 was a proper cheek — at least it told you instead of fibbing, you see!",
+  "I 'ate silent failures, I do! Moody on the outside, maybe — but nobody walks across a broken lane on my watch."
+];
+
+let frankWardenState = { mode: "tea", phase: 0, loreIdx: 0, visible: true, rafId: null };
+
+function toggleFrankWarden(show) {
+  const box = document.getElementById("frank-warden");
+  const pill = document.getElementById("frank-warden-pill");
+  const next = typeof show === "boolean" ? show : Boolean(box && box.classList.contains("docked"));
+  frankWardenState.visible = next;
+  if (box) box.classList.toggle("docked", !next);
+  if (pill) pill.classList.toggle("visible", !next);
+  try { localStorage.setItem("jupiter_studio_frank_warden", next ? "1" : "0"); } catch (_) {}
+  if (next) drawFrankLollipopCanvas();
+}
+
+function frankWardenReact(mode, line, routeText = "") {
+  frankWardenState.mode = mode || "tea";
+  const sigEl = document.getElementById("frank-warden-signal");
+  const speechEl = document.getElementById("frank-warden-speech");
+  const routeEl = document.getElementById("frank-warden-route");
+  const dotEl = document.getElementById("frank-warden-pill-dot");
+  if (sigEl) {
+    sigEl.classList.remove("sig-go", "sig-stop");
+    if (mode === "go") {
+      sigEl.textContent = "GO";
+      sigEl.classList.add("sig-go");
+    } else if (mode === "stop") {
+      sigEl.textContent = "STOP";
+      sigEl.classList.add("sig-stop");
+    } else if (mode === "note") {
+      sigEl.textContent = "SAVED";
+      sigEl.classList.add("sig-go");
+    } else {
+      sigEl.textContent = "KERB";
+    }
+  }
+  if (dotEl) {
+    dotEl.style.background = mode === "stop" ? "#ff2a5f" : (mode === "go" || mode === "note" ? "#34d399" : "#d9f938");
+  }
+  if (speechEl && line) speechEl.textContent = String(line);
+  if (routeEl && routeText) routeEl.textContent = String(routeText);
+  drawFrankLollipopCanvas();
+}
+
+function frankWardenOldNetLore() {
+  const line = FRANK_OLD_NET_LORE[frankWardenState.loreIdx % FRANK_OLD_NET_LORE.length];
+  frankWardenState.loreIdx += 1;
+  frankWardenReact("tea", line, "Old Internet Archive · 1998–2006 Memory");
+}
+
+function frankWardenPoke() {
+  const quips = [
+    ["tea", "Not 'arf! Mind the tea — I've only just sat down in the depot. Need a model waved across?"],
+    ["go", "Ding-ding, hold tight! Frank-v1 runs on CPU in under half a millisecond — zero VRAM wasted, you see."],
+    ["note", "Wandering off again, are we? Hit Ctrl+Shift+B and I'll save your seat by the window — you'll see!"],
+    ["go", "No £20/month season ticket on this bus! Local and cloud models on tap, not 'arf."],
+  ];
+  const pick = quips[frankWardenState.loreIdx % quips.length];
+  frankWardenState.loreIdx += 1;
+  frankWardenReact(pick[0], pick[1]);
+}
+
+function frankWardenSavePlace() {
+  const opsVisible = activeStageView === "ops";
+  const chatInp = document.getElementById("chat-breadcrumb-input");
+  const ccInp = document.getElementById("cc-breadcrumb-input");
+  if (opsVisible && chatInp) {
+    chatInp.focus();
+    frankWardenReact("note", "Type one short line of what you were doing and press Enter. I'll guard it for later.");
+  } else if (ccInp) {
+    switchStageView("control");
+    ccInp.focus();
+    frankWardenReact("note", "Leave yourself a proper breadcrumb here — future you will appreciate it.");
+  } else {
+    openFrankHub();
+  }
+}
+
+function frankWardenTrafficHold() {
+  if (currentAbortController) {
+    stopGeneration();
+    frankWardenReact("stop", "Red lollipop's up. Stopped the stream clean before it waffled on.", "Traffic Halted by Operator");
+  } else if (frankWardenState.mode === "stop") {
+    frankWardenReact("go", "All clear again. Stand behind the kerb and send when ready.", "Crossing Clear · Ready");
+  } else {
+    frankWardenReact("stop", "Holding all traffic. Have a sip of tea and check your route before crossing.", "STOP Sign Raised · Manual Hold");
+  }
+}
+
+function drawFrankLollipopCanvas() {
+  const canvas = document.getElementById("frank-warden-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const mode = frankWardenState.mode || "tea";
+  const t = frankWardenState.phase || 0;
+  const bob = Math.sin(t * 0.08) * 1.1;
+  const blink = (t % 170) > 163;
+
+  // Subtle kerb/road shadow at feet
+  ctx.fillStyle = "rgba(0,0,0,0.28)";
+  ctx.beginPath();
+  ctx.ellipse(46, 98, 28, 4.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(0, bob);
+
+  // Torso: Charcoal AMD K6-2 MMX T-shirt under open Hi-Vis Crossing Guard Vest
+  ctx.fillStyle = "#1f2430";
+  ctx.beginPath();
+  ctx.roundRect(24, 54, 42, 40, 8);
+  ctx.fill();
+
+  // Subtle K6-2 MMX chest text on dark shirt
+  ctx.fillStyle = "#94f86b";
+  ctx.font = "bold 7px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("K6-2", 45, 72);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 6px monospace";
+  ctx.fillText("MMX", 45, 80);
+
+  // Hi-vis neon yellow open vest panels (left & right flaps)
+  ctx.fillStyle = "#d9f938";
+  ctx.beginPath();
+  ctx.roundRect(22, 55, 13, 39, 4);
+  ctx.roundRect(55, 55, 13, 39, 4);
+  ctx.fill();
+
+  // Reflective silver strips on hi-vis vest
+  ctx.fillStyle = "#f1f5f9";
+  ctx.fillRect(22, 74, 13, 4);
+  ctx.fillRect(55, 74, 13, 4);
+  ctx.fillRect(22, 84, 13, 3);
+  ctx.fillRect(55, 84, 13, 3);
+
+  // Left hand holding a warm chipped brew mug
+  ctx.fillStyle = "#f4c29f";
+  ctx.beginPath();
+  ctx.arc(20, 77, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillRect(10, 70, 10, 11);
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(8, 72, 3, 6);
+  // Mug tea surface & gentle steam
+  ctx.fillStyle = "#7c3f18";
+  ctx.fillRect(11, 70, 8, 2);
+  ctx.strokeStyle = "rgba(226, 232, 240, 0.55)";
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  const sOff = Math.sin(t * 0.12) * 1.6;
+  ctx.moveTo(14, 67);
+  ctx.quadraticCurveTo(14 + sOff, 63, 15, 59);
+  ctx.stroke();
+
+  // Neck & Head (On the Buses Reg Varney style British depot crossing guard)
+  ctx.fillStyle = "#e5b08d";
+  ctx.fillRect(39, 48, 12, 8);
+  ctx.fillStyle = "#f4c29f";
+  ctx.beginPath();
+  ctx.arc(45, 34, 17, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Classic 70s depot sideburns
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(28, 28, 3.2, 10);
+  ctx.fillRect(58.8, 28, 3.2, 10);
+
+  // Cheeky squinted eyes (Reg Varney twinkle)
+  if (blink) {
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(37, 32); ctx.lineTo(42, 32);
+    ctx.moveTo(48, 32); ctx.lineTo(53, 32);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(39.5, 32, 3.4, 2.7, 0, 0, Math.PI * 2);
+    ctx.ellipse(50.5, 32, 3.4, 2.7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(40.2, 32.2, 1.6, 0, Math.PI * 2);
+    ctx.arc(51.2, 32.2, 1.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Expressive raised/cocked brows
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 2.1;
+  ctx.beginPath();
+  if (mode === "go" || mode === "note") {
+    ctx.moveTo(35.5, 27.0); ctx.lineTo(42.5, 28.2);
+    ctx.moveTo(47.5, 28.0); ctx.lineTo(54.5, 26.2);
+  } else {
+    ctx.moveTo(35.5, 27.5); ctx.lineTo(42.5, 29.8);
+    ctx.moveTo(47.5, 29.8); ctx.lineTo(54.5, 27.5);
+  }
+  ctx.stroke();
+
+  // Nose + cheeky laugh lines
+  ctx.fillStyle = "#e09f7d";
+  ctx.beginPath();
+  ctx.arc(45, 36.2, 2.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Signature Reg Varney toothbrush / chevron black moustache
+  ctx.fillStyle = "#0f172a";
+  ctx.beginPath();
+  ctx.roundRect(36, 39.2, 18, 4.2, 2);
+  ctx.fill();
+
+  // Cheeky grin peeking underneath (flat mutter on stop)
+  ctx.strokeStyle = "#7c2d12";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  if (mode === "stop") {
+    ctx.moveTo(41, 46.2); ctx.lineTo(49, 45.6);
+  } else {
+    ctx.moveTo(39.5, 44.5);
+    ctx.quadraticCurveTo(45, 48.2, 50.8, 44.2);
+  }
+  ctx.stroke();
+
+  // Cocked On the Buses depot/crossing cap with silver badge
+  ctx.save();
+  ctx.translate(45, 19);
+  ctx.rotate(-0.07);
+  ctx.fillStyle = "#1e293b";
+  ctx.beginPath();
+  ctx.roundRect(-18, -8, 36, 12, [10, 10, 2, 2]);
+  ctx.fill();
+  ctx.fillStyle = "#d9f938";
+  ctx.fillRect(-18, 1, 36, 2.8);
+  // Silver cap badge
+  ctx.fillStyle = "#f8fafc";
+  ctx.beginPath();
+  ctx.arc(0, -3, 2.6, 0, Math.PI * 2);
+  ctx.fill();
+  // Glossy black cap peak/visor
+  ctx.fillStyle = "#090d16";
+  ctx.beginPath();
+  ctx.ellipse(1, 4.2, 20, 3.6, 0, 0, Math.PI);
+  ctx.fill();
+  ctx.restore();
+
+  // Right arm + Lollipop Crossing Pole
+  const signLift = mode === "stop" ? -8 : (mode === "go" ? -5 + Math.sin(t * 0.22) * 3 : 2);
+  const signX = 76;
+  const signY = 26 + signLift;
+
+  // Pole
+  ctx.strokeStyle = "#f8fafc";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(signX, signY + 11);
+  ctx.lineTo(signX - 4, 94);
+  ctx.stroke();
+
+  // Right hand gripping pole
+  ctx.fillStyle = "#f4c29f";
+  ctx.beginPath();
+  ctx.arc(signX - 2, 68, 4.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Lollipop sign head
+  ctx.beginPath();
+  ctx.arc(signX, signY, 13.5, 0, Math.PI * 2);
+  ctx.fillStyle = mode === "stop" ? "#e11d48" : (mode === "go" || mode === "note" ? "#059669" : "#d97706");
+  ctx.fill();
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = "#ffffff";
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 7.5px monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(mode === "stop" ? "STOP" : (mode === "go" ? "GO" : (mode === "note" ? "PIN" : "WAIT")), signX, signY + 0.5);
+
+  ctx.restore();
+}
+
+function initFrankWarden() {
+  try {
+    const saved = localStorage.getItem("jupiter_studio_frank_warden");
+    if (saved === "0") {
+      toggleFrankWarden(false);
+    } else {
+      toggleFrankWarden(true);
+    }
+  } catch (_) {}
+  drawFrankLollipopCanvas();
+  if (!frankWardenState.rafId) {
+    const tick = () => {
+      frankWardenState.phase += 1;
+      if (frankWardenState.visible && frankWardenState.phase % 4 === 0) {
+        drawFrankLollipopCanvas();
+      }
+      frankWardenState.rafId = requestAnimationFrame(tick);
+    };
+    frankWardenState.rafId = requestAnimationFrame(tick);
+  }
+}
 </script>
 </body>
 </html>

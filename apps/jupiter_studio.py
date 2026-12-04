@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hmac
+import http.client
 import http.cookies
 import ipaddress
 import json
@@ -4374,12 +4375,19 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
         except Exception as exc:
             fail_ms = round((time.perf_counter() - t0) * 1000, 2)
             _record_studio_inference(target, False, len(prompt), fail_ms, success=False)
+            partial_text = "".join(captured_chunks)
+            saved_text = (
+                f"{partial_text}\n\n[Interrupted: {exc}]"
+                if partial_text.strip()
+                else f"[Error: {exc}]"
+            )
             persisted_err_sid = _append_studio_turn(
                 session_id=session_id,
                 target=target,
                 user_text=prompt or "(attached context)",
-                assistant_text=f"[Error: {exc}]",
-                meta_label=f"ERROR · {fail_ms} ms",
+                assistant_text=saved_text,
+                reasoning="".join(captured_reasoning),
+                meta_label=f"{'INTERRUPTED' if partial_text.strip() else 'ERROR'} · {fail_ms} ms",
                 uploaded_files=uploaded_files,
                 workspace_files=workspace_files,
                 has_image=bool(raw_image),
@@ -6051,7 +6059,7 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
             method="POST",
         )
         try:
-            resp_ctx = urllib.request.urlopen(req, timeout=120.0)
+            resp_ctx = urllib.request.urlopen(req, timeout=240.0)
         except urllib.error.HTTPError as http_err:
             raise self._format_gemini_http_error(http_err, model_name, limit=400) from http_err
         except urllib.error.URLError as url_err:
@@ -6197,12 +6205,12 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                 "model": cand_model,
                 "messages": messages,
                 "temperature": 0.2,
-                "max_tokens": 2048,
+                "max_tokens": 4096,
                 "stream": True,
             }).encode("utf-8")
             req = urllib.request.Request(url, data=cand_payload, headers=headers, method="POST")
             try:
-                resp_ctx = urllib.request.urlopen(req, timeout=120.0)
+                resp_ctx = urllib.request.urlopen(req, timeout=240.0)
                 active_model = cand_model
                 if idx > 0:
                     if not _send("start", {"model_used": cand_model, "provider": f"{provider_key} (Auto-Failover)", "is_local": is_local_openai}):
@@ -6240,8 +6248,19 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                     last_exc = RuntimeError(f"{provider_key}: HTTP {http_err.code} {detail}".strip())
                 break
             except urllib.error.URLError as url_err:
+                if idx + 1 < len(candidate_models):
+                    time.sleep(0.25)
+                    continue
                 last_exc = RuntimeError(
                     f"{provider_key}: cannot reach {base_url} ({url_err.reason}). Is the server running?"
+                )
+                break
+            except (OSError, TimeoutError, http.client.HTTPException) as net_err:
+                if idx + 1 < len(candidate_models):
+                    time.sleep(0.25)
+                    continue
+                last_exc = RuntimeError(
+                    f"{provider_key}: connection interrupted during handshake ({net_err}). Retry or switch backend."
                 )
                 break
 
@@ -6272,9 +6291,9 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                 h_headers = {"Content-Type": "application/json", "Accept": "text/event-stream", "User-Agent": "JupiterStudio/1.0.1"}
                 if h_key and h_key.upper() != "EMPTY":
                     h_headers["Authorization"] = f"Bearer {h_key}"
-                h_payload = json.dumps({"model": h_model, "messages": messages, "temperature": 0.2, "max_tokens": 2048, "stream": True}).encode("utf-8")
+                h_payload = json.dumps({"model": h_model, "messages": messages, "temperature": 0.2, "max_tokens": 4096, "stream": True}).encode("utf-8")
                 try:
-                    resp_ctx = urllib.request.urlopen(urllib.request.Request(f"{h_base.rstrip('/')}/chat/completions", data=h_payload, headers=h_headers, method="POST"), timeout=120.0)
+                    resp_ctx = urllib.request.urlopen(urllib.request.Request(f"{h_base.rstrip('/')}/chat/completions", data=h_payload, headers=h_headers, method="POST"), timeout=240.0)
                     active_model = h_model
                     if not _send("start", {"model_used": h_model, "provider": f"{h_prov} (Hydra Failover)", "is_local": h_local}):
                         resp_ctx.close()
@@ -6298,39 +6317,60 @@ class JupiterStudioHandler(BaseHTTPRequestHandler):
                 raise last_exc
             raise RuntimeError(f"{provider_key}: no upstream response established")
 
-        with resp_ctx as resp:
-            for raw_line in resp:
-                line = raw_line.decode("utf-8", errors="replace").strip()
-                if not line or not line.startswith("data:"):
-                    continue
-                data_str = line[5:].strip()
-                if data_str == "[DONE]":
-                    break
-                try:
-                    obj = json.loads(data_str)
-                except json.JSONDecodeError:
-                    continue
-                if not isinstance(obj, dict):
-                    continue
-                if obj.get("error"):
-                    err_obj = obj["error"]
-                    err_msg = err_obj.get("message") if isinstance(err_obj, dict) else str(err_obj)
-                    raise RuntimeError(f"{provider_key}: {err_msg or err_obj}")
-                choices = obj.get("choices") or []
-                if choices and isinstance(choices[0], dict):
-                    choice0 = choices[0]
-                    delta = choice0.get("delta") or {}
-                    if isinstance(delta, dict):
-                        reasoning = delta.get("reasoning_content") or delta.get("reasoning")
-                        if reasoning:
-                            if _send("reasoning", {"delta": str(reasoning)}) is False:
-                                break
-                        content = delta.get("content")
-                        if content:
-                            if _send("delta", {"delta": str(content)}) is False:
-                                break
-                    if choice0.get("finish_reason"):
+        saw_completion = False
+        aborted_by_client = False
+        finish_reason = ""
+        try:
+            with resp_ctx as resp:
+                for raw_line in resp:
+                    line = raw_line.decode("utf-8", errors="replace").strip()
+                    if not line or not line.startswith("data:"):
+                        continue
+                    data_str = line[5:].strip()
+                    if data_str == "[DONE]":
+                        saw_completion = True
                         break
+                    try:
+                        obj = json.loads(data_str)
+                    except json.JSONDecodeError:
+                        continue
+                    if not isinstance(obj, dict):
+                        continue
+                    if obj.get("error"):
+                        err_obj = obj["error"]
+                        err_msg = err_obj.get("message") if isinstance(err_obj, dict) else str(err_obj)
+                        raise RuntimeError(f"{provider_key}: {err_msg or err_obj}")
+                    choices = obj.get("choices") or []
+                    if choices and isinstance(choices[0], dict):
+                        choice0 = choices[0]
+                        delta = choice0.get("delta") or {}
+                        if isinstance(delta, dict):
+                            reasoning = delta.get("reasoning_content") or delta.get("reasoning")
+                            if reasoning:
+                                if _send("reasoning", {"delta": str(reasoning)}) is False:
+                                    aborted_by_client = True
+                                    break
+                            content = delta.get("content")
+                            if content:
+                                if _send("delta", {"delta": str(content)}) is False:
+                                    aborted_by_client = True
+                                    break
+                        fr = choice0.get("finish_reason")
+                        if fr:
+                            finish_reason = str(fr)
+                            saw_completion = True
+                            if finish_reason == "length":
+                                _send(
+                                    "delta",
+                                    {"delta": "\n\n---\n*[Response reached upstream model token limit — send `continue` to finish.]*"},
+                                )
+                            break
+        except (OSError, TimeoutError, http.client.HTTPException) as stream_err:
+            raise RuntimeError(
+                f"{provider_key}: connection closed by upstream host mid-stream ({stream_err})"
+            ) from stream_err
+        if not saw_completion and not aborted_by_client:
+            raise RuntimeError(f"{provider_key}: upstream stream closed prematurely before completion")
         return active_model
 
     def _stream_ollama(

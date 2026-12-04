@@ -123,7 +123,10 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         prompt = str(args.get("prompt") or "")
         target = str(args.get("target") or "auto:d3")
         data = _call_jupiter_chat(prompt, target)
-        return {"content": [{"type": "text", "text": json.dumps(data, indent=2)}]}
+        return {
+            "content": [{"type": "text", "text": json.dumps(data, indent=2)}],
+            "isError": bool(data.get("error")),
+        }
 
     if name == "frank_route":
         from src.memoryos.router import route_task, select_model_with_d3
@@ -214,44 +217,85 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
     raise ValueError(f"Unknown tool: {name}")
 
 
+LEGACY_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+MODERN_VERSION = "2026-07-28"
+PROTOCOL_KEY = "io.modelcontextprotocol/protocolVersion"
+SERVER_INFO = {"name": "memoryos-jupiter", "version": "2.3.0"}
+
+
+def rpc_error(request_id, code, message, data=None):
+    error = {"code": code, "message": message}
+    if data is not None:
+        error["data"] = data
+    return {"jsonrpc": "2.0", "id": request_id, "error": error}
+
+
+def dispatch(request):
+    """Handle one MCP JSON-RPC message for either transport."""
+    if not isinstance(request, dict):
+        return rpc_error(None, -32600, "Invalid request")
+    request_id = request.get("id")
+    method = request.get("method")
+    if request.get("jsonrpc") != "2.0" or not isinstance(method, str):
+        return rpc_error(request_id, -32600, "Invalid request")
+    if "id" not in request:
+        return None
+
+    params = request.get("params", {})
+    if not isinstance(params, dict):
+        return rpc_error(request_id, -32602, "Expected object parameters")
+    meta = params.get("_meta", {})
+    if not isinstance(meta, dict):
+        return rpc_error(request_id, -32602, "Expected object metadata")
+    requested = meta.get(PROTOCOL_KEY)
+    modern = method == "server/discover" or requested is not None
+    if modern and requested not in (None, MODERN_VERSION):
+        return rpc_error(
+            request_id, -32022, "Unsupported protocol version",
+            {"supported": [MODERN_VERSION, *LEGACY_VERSIONS], "requested": requested},
+        )
+
+    if method == "initialize" and not modern:
+        preferred = params.get("protocolVersion")
+        result = {
+            "protocolVersion": preferred if preferred in LEGACY_VERSIONS else LEGACY_VERSIONS[0],
+            "capabilities": {"tools": {}},
+            "serverInfo": SERVER_INFO,
+        }
+    elif method == "server/discover":
+        result = {"supportedVersions": [MODERN_VERSION, *LEGACY_VERSIONS], "capabilities": {"tools": {}}}
+    elif method == "ping":
+        result = {}
+    elif method == "tools/list":
+        result = {"tools": _tools_list()}
+    elif method == "tools/call":
+        name = params.get("name")
+        arguments = params.get("arguments", {})
+        if not isinstance(name, str) or not isinstance(arguments, dict):
+            return rpc_error(request_id, -32602, "Expected tool name and object arguments")
+        try:
+            result = _call_tool(name, arguments)
+        except Exception as exc:
+            result = {"content": [{"type": "text", "text": f"Error: {exc}"}], "isError": True}
+    else:
+        return rpc_error(request_id, -32601, f"Method not found: {method}")
+
+    if modern:
+        result["resultType"] = "complete"
+        result["_meta"] = {"io.modelcontextprotocol/serverInfo": SERVER_INFO}
+    return {"jsonrpc": "2.0", "id": request_id, "result": result}
+
+
 def main() -> None:
-    for line in sys.stdin:
-        raw = line.strip()
-        if not raw:
+    for line in sys.stdin.buffer:
+        if not line.strip():
             continue
         try:
-            req = json.loads(raw)
-        except Exception:
-            continue
-        req_id = req.get("id")
-        method = req.get("method", "")
-        params = req.get("params") or {}
-
-        if method == "initialize":
-            res = {
-                "protocolVersion": "2024-11-05",
-                "capabilities": {"tools": {}},
-                "serverInfo": {"name": "memoryos-jupiter", "version": "2.3.0"},
-            }
-        elif method == "notifications/initialized":
-            continue
-        elif method == "tools/list":
-            res = {"tools": _tools_list()}
-        elif method == "tools/call":
-            try:
-                res = _call_tool(str(params.get("name") or ""), params.get("arguments") or {})
-            except Exception as exc:
-                res = {"content": [{"type": "text", "text": f"Error: {exc}"}], "isError": True}
-        else:
-            if req_id is None:
-                continue
-            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}) + "\n")
-            sys.stdout.flush()
-            continue
-
-        if req_id is not None:
-            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": req_id, "result": res}) + "\n")
-            sys.stdout.flush()
+            response = dispatch(json.loads(line))
+        except (ValueError, UnicodeError):
+            response = rpc_error(None, -32700, "Parse error")
+        if response is not None:
+            print(json.dumps(response), flush=True)
 
 
 if __name__ == "__main__":

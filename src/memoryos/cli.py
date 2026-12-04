@@ -102,6 +102,29 @@ def main():
     # Heat-Stream (registered BEFORE parse_args!)
     subparsers.add_parser("heat", help="Scan hot memories via MemoryHeatStream")
 
+    # ACP (Agent Client Protocol JSON-RPC 2.0 over stdio)
+    acp_parser = subparsers.add_parser("acp", help="Start Agent Client Protocol (ACP) JSON-RPC 2.0 stdio server")
+    acp_parser.add_argument("--cwd", type=str, default=".", help="Default workspace directory")
+    acp_parser.add_argument("--validate-manifest", action="store_true", help="Validate ACP registry agent.json")
+    acp_parser.add_argument("--print-connectors", action="store_true", help="Print Zed & JetBrains ACP configs")
+
+    # Glass Box Trust Receipt Verifier
+    tv_parser = subparsers.add_parser("trust-verify", help="Verify a .jtrust.json Glass Box Trust Receipt offline")
+    tv_parser.add_argument("receipt_file", type=str, help="Path to .jtrust.json file")
+    tv_parser.add_argument("--json", action="store_true", help="Print JSON verification report")
+    tv_parser.add_argument("--markdown", action="store_true", help="Print GitHub Markdown Trust Receipt")
+
+    # Frank Isolated Worktree Issue Fixer
+    fix_parser = subparsers.add_parser("fix-issue", help="Dispatch Frank Issue Fixer in an isolated git worktree")
+    fix_parser.add_argument("--issue", type=str, default="", help="GitHub issue URL or owner/repo#num")
+    fix_parser.add_argument("--title", type=str, default="", help="Local issue title")
+    fix_parser.add_argument("--body", type=str, default="", help="Local issue description")
+    fix_parser.add_argument("--repo", type=str, default=".", help="Git repository root")
+    fix_parser.add_argument("--file", action="append", default=[], help="Target relative file path")
+    fix_parser.add_argument("--test-cmd", type=str, default="", help="Allowlisted test command")
+    fix_parser.add_argument("--out-receipt", type=str, default="", help="Write .jtrust.json receipt to path")
+    fix_parser.add_argument("--json", action="store_true", help="Print JSON output")
+
     args = parser.parse_args()
     target_path = Path(args.path) if hasattr(args, "path") else Path(".")
 
@@ -164,6 +187,46 @@ def main():
         hs = MemoryHeatStream()
         hot = hs.scan_for_hot_memories()
         print(f"Hot memories scanned ({len(hot)} active blocks).")
+
+    elif args.command == "acp":
+        from memoryos.acp_stdio import main as acp_main
+
+        acp_argv = ["--cwd", str(Path(args.cwd).resolve())]
+        if args.validate_manifest:
+            acp_argv.append("--validate-manifest")
+        if args.print_connectors:
+            acp_argv.append("--print-connectors")
+        raise SystemExit(acp_main(acp_argv))
+
+    elif args.command == "trust-verify":
+        from memoryos.trust_receipts import main as tv_main
+
+        tv_argv = ["verify", args.receipt_file]
+        if args.json:
+            tv_argv.append("--json")
+        if args.markdown:
+            tv_argv.append("--markdown")
+        raise SystemExit(tv_main(tv_argv))
+
+    elif args.command == "fix-issue":
+        from memoryos.issue_fixer import main as fix_main
+
+        fix_argv = ["--repo", str(Path(args.repo).resolve())]
+        if args.issue:
+            fix_argv.extend(["--issue", args.issue])
+        if args.title:
+            fix_argv.extend(["--title", args.title])
+        if args.body:
+            fix_argv.extend(["--body", args.body])
+        for rel_f in args.file or []:
+            fix_argv.extend(["--file", rel_f])
+        if args.test_cmd:
+            fix_argv.extend(["--test-cmd", args.test_cmd])
+        if args.out_receipt:
+            fix_argv.extend(["--out-receipt", args.out_receipt])
+        if args.json:
+            fix_argv.append("--json")
+        raise SystemExit(fix_main(fix_argv))
 
     else:
         parser.print_help()
