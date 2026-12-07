@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jupiter Studio (@jupiterstudio) — Stop Starting Over</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #10141f;
+      --surface-alt: #161c2b;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(245, 197, 24, 0.45);
+      --text: #f8fafc;
+      --soft: #cbd5e1;
+      --muted: #94a3b8;
+      --gold: #f5c518;
+      --gold-hover: #e0b010;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #e4ebf4;
+      --border: rgba(15, 23, 42, 0.13);
+      --border-strong: rgba(29, 78, 216, 0.42);
+      --text: #0f172a;
+      --soft: #334155;
+      --muted: #475569;
+      --gold: #1d4ed8;
+      --gold-hover: #1e40af;
+      --cyan: #0e7490;
+      --green: #047857;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      object-fit: cover;
+    }
+
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mode {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: #07090e;
+      font-weight: 800;
+      font-size: 14.5px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { background: var(--gold-hover); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 20px 36px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+      object-fit: cover;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 10px 0 12px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 20px;
+      color: var(--soft);
+      font-size: 16.5px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card.alt { background: var(--surface-alt); }
+    .card h2 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { color: var(--soft); font-size: 14px; margin-bottom: 10px; }
+    .card ul { padding-left: 18px; color: var(--soft); font-size: 14px; }
+    .card li { margin-bottom: 8px; }
+    .card li strong { color: var(--text); }
+
+    .shot {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .caption { font-size: 12.5px; color: var(--muted); }
+
+    .follow-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .follow-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .follow-input {
+      flex: 1;
+      min-width: 220px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .follow-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="https://raw.githubusercontent.com/jupiter1ne/memoryos/main/docs/assets/jupiter_studio_logo.jpg" alt="Jupiter Studio Logo" />
+        <span>Jupiter Studio</span>
+        <span class="pill">£24 ONCE · NO SUBSCRIPTION</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn-mode" id="theme-toggle" type="button" onclick="toggleTheme()">Light Mode</button>
+        <a class="btn-primary" href="https://jupiterstudio.gumroad.com/l/fipgoj">Get Jupiter Studio — £24</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img class="hero-logo" src="https://raw.githubusercontent.com/jupiter1ne/memoryos/main/docs/assets/jupiter_studio_logo.jpg" alt="Jupiter Studio Emblem" />
+      <div><span class="pill">LOCAL-FIRST AI WORKSPACE · WINDOWS</span></div>
+      <h1>Stop Starting Over.</h1>
+      <p>
+        Remembers your work. Routes your AI. Gets out of your way.<br />
+        Reopen yesterday's thread, see the note you left yourself, compare two models side-by-side, and free GPU VRAM with one click.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://jupiterstudio.gumroad.com/l/fipgoj">View Product — £24 Once</a>
+        <a class="btn-ghost" href="https://github.com/JupiterIsland/memoryos" target="_blank" rel="noopener noreferrer">Open-Source Core on GitHub</a>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>What You Get</h2>
+        <ul>
+          <li><strong>Where Was I? Continuity:</strong> Reopen your last task and saved next-step note instead of staring at a blank chat box.</li>
+          <li><strong>Dual Arena:</strong> Compare two AI models side-by-side in high-contrast mode and keep the better answer.</li>
+          <li><strong>Frank the Router:</strong> Routes tasks across local models (Ollama, Lemonade) or your own cloud API keys.</li>
+          <li><strong>VRAM Guard:</strong> Free idle local GPU memory in one click when you need your PC back.</li>
+          <li><strong>Built-In Extras:</strong> Windows `.exe` (`59.1 MB`), Manifest V3 Browser Extension, Local Media Player, and MCP kit.</li>
+        </ul>
+      </article>
+
+      <article class="card alt">
+        <h2>Why I Built It</h2>
+        <p>
+          I've spent 25 years building websites, forums, and music archives through <strong>RJMedia</strong> in Carlisle, UK.
+        </p>
+        <p>
+          I built Jupiter Studio because I know what it feels like to come back from making a brew and spend ten minutes working out where you left off. Version 1 starts here, and updates are included.
+        </p>
+        <p style="font-size:12.5px; color:var(--muted);">
+          Bring your own local models (£0) or your own cloud API keys. Cloud providers bill separately or run on their free tiers.
+        </p>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <figure class="card">
+        <img class="shot" src="https://raw.githubusercontent.com/jupiter1ne/memoryos/main/docs/screenshots/jupiter_studio_v1_chat.png" alt="Jupiter Studio Chat and Where Was I? view" />
+        <figcaption class="caption"><strong>Chat &amp; Where Was I?:</strong> Resume interrupted tasks immediately with live engine detection.</figcaption>
+      </figure>
+      <figure class="card alt">
+        <img class="shot" src="https://raw.githubusercontent.com/jupiter1ne/memoryos/main/docs/screenshots/jupiter_studio_v1_mission_control.png" alt="Jupiter Studio Mission Control telemetry view" />
+        <figcaption class="caption"><strong>Mission Control:</strong> Plain-English system health, Audit Log, CPU Gate latency, and live GPU headroom.</figcaption>
+      </figure>
+    </section>
+
+    <section class="follow-box">
+      <h2>Get Release Updates</h2>
+      <p style="color:var(--soft); font-size:14px; margin-top:4px;">
+        Follow <strong>@jupiterstudio</strong> for v1 updates and new local workflow notes. Zero spam.
+      </p>
+      <form class="follow-form" data-gumroad-follow>
+        <input class="follow-input" type="email" name="email" placeholder="you@example.com" required />
+        <button class="btn-primary" type="submit">Follow Updates</button>
+      </form>
+      <div class="follow-msg" data-gumroad-follow-message></div>
+    </section>
+
+    <footer>
+      <span>Richard J Murray · RJMedia · Carlisle, UK</span>
+      <span><a href="https://jupiterstudio.gumroad.com/l/fipgoj">Jupiter Studio (£24)</a> · <a href="https://github.com/JupiterIsland/memoryos">GitHub</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      if (btn) btn.textContent = next === "light" ? "Dark Mode" : "Light Mode";
+      try { localStorage.setItem("js_gumroad_theme", next); } catch (_) {}
+    }
+    (function () {
+      try {
+        var saved = localStorage.getItem("js_gumroad_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          var btn = document.getElementById("theme-toggle");
+          if (btn) btn.textContent = saved === "light" ? "Dark Mode" : "Light Mode";
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
