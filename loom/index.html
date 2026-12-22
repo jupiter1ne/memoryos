@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jupiter Loom — Don't lose your best riffs twice</title>
+<meta name="description" content="Play a beat, turn your guitar into keys, and rediscover unfinished riffs. A local music app for Windows.">
+<style>
+*{box-sizing:border-box}
+body{background:#100e0d;color:#f9ecd4;font:17px/1.5 system-ui,sans-serif;margin:0}
+main,header,footer{max-width:1160px;margin:auto;padding:0 5vw}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,footer{padding-block:23px;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+header b,.kicker{font:bold 13px/1.5 monospace;letter-spacing:.14em;text-transform:uppercase;color:#ffae7d}
+.hero{width:100%;display:block;border-radius:16px}
+.intro{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:28px 0 38px}
+h1,h2{font:normal clamp(32px,4.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:0 0 14px}
+h2{font-size:clamp(28px,3.3vw,44px)}
+p{color:#d9cbbb;margin:7px 0 16px;max-width:62ch}
+.cta,button{background:#ff8650;color:#21120c;border:0;font:650 16px system-ui;padding:15px 20px;display:inline-block;border-radius:8px;text-decoration:none;cursor:pointer}
+.cta:hover,button:hover{background:#ffba81}
+small{display:block;font-size:13px;color:#ddc9b4;margin-top:10px}
+.player{border:1px solid #66402b;padding:clamp(18px,3vw,36px);border-radius:14px;background:linear-gradient(115deg,#382118,#1f1917)}
+audio{display:block;width:100%;margin:18px 0 10px}
+.player h2{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:40px 0}
+.grid article{border-top:2px solid #895136;padding-top:14px}
+h3{font:normal 27px Georgia,serif;margin:10px 0}
+summary{cursor:pointer;padding:14px 0;color:#ffd295}
+iframe{width:100%;aspect-ratio:16/9;border:0}
+footer{border-top:1px solid #51382d;color:#d1bfa9;margin-top:36px}
+@media(max-width:760px){.intro,.grid{grid-template-columns:1fr;gap:14px}.grid{padding:26px 0}header{gap:8px}body{font-size:16px}}
+</style></head>
+<body>
+<header><b>JUPITER / LOOM</b><a href="https://github.com/jupiter1ne/memoryos/releases/tag/loom-v0.1.0-beta.2">Beta 2 · Release notes ↗</a></header>
+<main>
+<img class="hero" src="jupiter_loom.png" width="1672" style="height:auto" alt="Jupiter Loom. A red electric guitar, rehearsal photographs and reel-to-reel tape.">
+<div class="intro"><div>
+<h1>Don’t lose your best riffs twice.</h1>
+<p>Start a beat. Play your guitar like a keyboard. Keep the riff, then come back months later and try a different ending.</p>
+</div><div>
+<a class="cta" href="https://github.com/jupiter1ne/memoryos/releases/download/loom-v0.1.0-beta.2/JupiterLoom-Beta2-Windows-x64.msi">Download for Windows ↓</a>
+<small>64-bit · Unsigned beta · <a href="https://github.com/jupiter1ne/memoryos/releases/download/loom-v0.1.0-beta.2/JupiterLoom-Beta2-Portable-x64.zip">Portable ZIP</a></small>
+</div></div>
+<section class="player">
+<div class="kicker">01 / Listen · Made in Loom</div>
+<h2>Neon Hours</h2>
+<p>Four bars of original synth-pop. Hear the bass, glassy keys and drum machine, then change the beat in Loom.</p>
+<audio controls loop preload="none" src="neon-hours.wav">Download the WAV to hear the demo.</audio>
+<div class="row"><a href="neon-hours.wav" download>Save the demo WAV</a><a href="#start">Make your first loop ↓</a></div>
+<details><summary>Listening reference · Visage — Fade to Grey</summary>
+<p>Hear the opening 18 seconds on YouTube. Loading this player connects to YouTube.</p>
+<button id="intro">Play the original intro</button> <a rel="noreferrer" href="https://youtu.be/UMPC8QJF6sI?t=0">Watch on YouTube ↗</a>
+<div id="player"></div></details>
+</section>
+<div class="grid" id="start">
+<article><div class="kicker">01 / Rhythm</div><h3>Tap out a beat</h3><p>Press Play beat. Tap a square to add a kick, snare, hat or clap. Each row loops across 16 steps.</p></article>
+<article><div class="kicker">02 / Melody</div><h3>Plug in or tap the keys</h3><p>Try the electric piano, organ or glass synth. With headphones and an audio interface, play one clean guitar note at a time. Record four bars and save a WAV.</p></article>
+<article><div class="kicker">03 / Memory</div><h3>Answer an old take</h3><p>Choose Use take as riff. Hear matches from your Sound Vault, play your own ending and compare it with the original.</p></article>
+</div>
+<h2>Keep the music on your computer.</h2>
+<p>Install the MSI and open Jupiter Loom from Start, or extract the ZIP and run JupiterLoom.exe. Leave its console open. Your browser opens the app locally. Four starter sounds are included.</p>
+<details><summary>Recording, privacy and optional coaching</summary>
+<p>The web page plays previews. Recording and matching run in the installed app. Keep your originals. Loom stores mono listening copies at 22.05 kHz in your local archive. Speech needs a local English voice. Optional AI feedback uses Qwen through Lemonade, and the optional online lesson check contacts Guitar World.</p>
+<a href="https://github.com/jupiter1ne/memoryos/releases/download/loom-v0.1.0-beta.2/SHA256SUMS.txt">Verify the downloads</a></details>
+</main>
+<footer><span>Richard John Murray · Carlisle, England</span><a href="https://github.com/jupiter1ne/memoryos/tree/loom-v0.1.0-beta.2/apps">Source on GitHub ↗</a></footer>
+<script>
+const intro=document.querySelector('#intro'),player=document.querySelector('#player'),demo=document.querySelector('audio');
+intro.onclick=()=>{demo.pause();const frame=document.createElement('iframe');frame.title='Visage — Fade to Grey, opening';frame.allow='autoplay; encrypted-media';frame.src='https://www.youtube-nocookie.com/embed/UMPC8QJF6sI?start=0&end=18&autoplay=1';player.replaceChildren(frame);intro.hidden=true};
+function reset(){player.replaceChildren();intro.hidden=false}
+demo.onplay=reset;
+intro.closest('details').ontoggle=e=>{if(!e.target.open)reset()};
+</script></body></html>
