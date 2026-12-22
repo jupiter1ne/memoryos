@@ -1,0 +1,22 @@
+{
+  "name": "Jupiter One Intro Theme",
+  "bpm": 104,
+  "tracks": [
+    {
+      "name": "Warm Pad Chords",
+      "stem": "pad_chords.wav"
+    },
+    {
+      "name": "Bell Arp Melody",
+      "stem": "arp_melody.wav"
+    },
+    {
+      "name": "Sub Bass Pulse",
+      "stem": "sub_bass.wav"
+    },
+    {
+      "name": "Soft 808 Pulse",
+      "stem": "soft_drums.wav"
+    }
+  ]
+}

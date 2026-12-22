@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Jupiter Loom Beta 2" Language="1033" Version="0.1.2"
+           Manufacturer="Jupiter1ne" UpgradeCode="9C67DDC0-5869-49C1-9216-2250AFA2BC50">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Jupiter Loom is installed."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="Jupiter Loom Beta">
+          <Component Id="Loom" Guid="9CBBE556-8E0A-4592-9EF2-84C24D670331" Win64="yes">
+            <File Id="LoomExe" Source="build\release2\JupiterLoom.exe"/>
+            <File Id="Credits" Source="build\release2\Licenses.txt"/>
+            <File Id="QuickStart" Source="build\release2\Readme.txt"/>
+            <Shortcut Id="MenuLaunch" Name="Jupiter Loom" Directory="ProgramMenuFolder"
+              Target="[#LoomExe]" WorkingDirectory="INSTALLDIR"/>
+            <RegistryValue Root="HKCU" Key="Software\Jupiter1ne\Loom" Name="Installed" Value="1" Type="integer" KeyPath="yes"/>
+            <RemoveFolder Id="RemoveLoom" Directory="INSTALLDIR" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Complete" Title="Jupiter Loom" Level="1"><ComponentRef Id="Loom"/></Feature>
+  </Product>
+</Wix>

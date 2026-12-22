@@ -103,6 +103,23 @@ def preview(path, row, padding=0):
                 context_start=start, context_end=end)
 
 
+def vault_clips(root):
+    vault = (root / "sound_vault").resolve()
+    db = root / "data" / "loom_threads.db"
+    clips = []
+    with closing(sqlite3.connect(db.as_uri()+"?mode=ro", uri=True)) as con:
+        notes = {}
+        if con.execute("SELECT 1 FROM sqlite_master WHERE name='loom_notes'").fetchone():
+            notes = {sha:dict(title=title) for sha,title in con.execute("SELECT sha,title FROM loom_notes")}
+        for sha,filename,tid in con.execute("""SELECT source_sha,source_file,thread_id FROM threads
+                WHERE start_s=0 ORDER BY source_file"""):
+            path = Path(filename).resolve()
+            if path.is_relative_to(vault) and path.is_file():
+                clips.append(dict(sha=sha, thread_id=tid, personal=sha in notes,
+                                  title=describe(path,vault,sha,notes)["title"]))
+    return clips
+
+
 def context(thread_id, root):
     db = root / "data" / "loom_threads.db"
     if not db.is_file():

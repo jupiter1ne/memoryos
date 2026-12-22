@@ -2,6 +2,8 @@
 import argparse
 import base64
 import json
+import os
+import sys
 import socket
 import urllib.request
 import webbrowser
@@ -12,17 +14,35 @@ if __package__:
     from .backend import loom_rescue, loom_coach
     from .backend.loom_archive import library, remember
     from .backend.loom_indexer import ROOT, build
-    from .backend.loom_match import context, match
+    from .backend.loom_match import context, match, vault_clips
     from .jupiter_loom_ui import LOOM_PAGE
 else:
     from backend import loom_rescue, loom_coach
     from backend.loom_archive import library, remember
     from backend.loom_indexer import ROOT, build
-    from backend.loom_match import context, match
+    from backend.loom_match import context, match, vault_clips
     from jupiter_loom_ui import LOOM_PAGE
 
 
-__version__ = "0.1.0-beta.1"
+__version__ = "0.1.0-beta.2"
+if getattr(sys, "frozen", False):
+    ROOT = Path(os.environ["LOCALAPPDATA"]) / "Jupiter Loom" / "Archive"
+
+
+def prepare_archive(root, reindex=False):
+    db = root / "data" / "loom_threads.db"
+    vault = root / "sound_vault"
+    vault.mkdir(parents=True, exist_ok=True)
+    if not db.exists() and not any(vault.iterdir()):
+        starter = Path(__file__).with_name("assets") / "loom-starter"
+        target = vault / "starter"
+        target.mkdir(exist_ok=True)
+        for source in starter.iterdir():
+            if source.suffix in (".wav", ".json"):
+                with (target / source.name).open("xb") as out:
+                    out.write(source.read_bytes())
+    if reindex or not db.exists():
+        build(vault, db)
 
 
 class LoomHandler(BaseHTTPRequestHandler):
@@ -65,10 +85,12 @@ class LoomHandler(BaseHTTPRequestHandler):
             except OSError:
                 start, end = page.index("<nav "), page.index("</nav>")
                 page = (page[:start] + '<nav style="text-align:center;padding-top:14px;font-size:13px">'
-                        f'Jupiter Loom v{__version__} · Standalone · Run Jupiter One.cmd to open Studio and Sound' + page[end:])
+                        f'Jupiter Loom v{__version__} · Standalone · Local archive' + page[end:])
             self.reply(page.encode(), "text/html; charset=utf-8")
         elif route in ("/api/loom/health", "/api/health"):
             self.reply({"ok": True, "app": "jupiter-loom", "version": __version__})
+        elif route == "/api/loom/vault":
+            self.reply({"clips": vault_clips(ROOT)})
         elif route == "/api/loom/rescue":
             self.reply({"items": loom_rescue.history(ROOT)})
         elif route == "/api/loom/recordings":
@@ -126,16 +148,16 @@ def main():
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--reindex", action="store_true")
     args = parser.parse_args()
-    db = ROOT / "data" / "loom_threads.db"
-    if args.reindex or not db.exists():
-        db.parent.mkdir(parents=True, exist_ok=True)
-        build(ROOT / "sound_vault", db)
+    prepare_archive(ROOT, args.reindex)
     if args.port and not args.no_browser:
         url = f"http://127.0.0.1:{args.port}/"
         try:
-            with urllib.request.urlopen(url, timeout=2) as response:
-                if b"<title>Jupiter Loom</title>" not in response.read(2048):
+            with urllib.request.urlopen(url+"api/loom/health", timeout=4) as response:
+                info = json.load(response)
+                if info.get("app") != "jupiter-loom":
                     raise RuntimeError("Port occupied. Choose a different --port.")
+                if info.get("version") != __version__:
+                    raise RuntimeError("Close the older Loom window before starting Beta 2.")
         except urllib.error.URLError as exc:
             if not isinstance(exc.reason, ConnectionRefusedError):
                 raise

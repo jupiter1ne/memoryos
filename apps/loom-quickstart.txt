@@ -1,0 +1,31 @@
+JUPITER LOOM   /   0.1.0-beta.2   /   WINDOWS x64
+
+Install the MSI and open Jupiter Loom from Start, or extract the portable
+ZIP and run JupiterLoom.exe. No Python installation or account is needed.
+The beta is unsigned. Check SHA256SUMS.txt on the GitHub release.
+
+Leave the console open while playing. If your browser does not open, visit
+http://127.0.0.1:7878/ on this computer. Close the console to stop Loom.
+
+Choose Neon Hours to hear the synth demo. Play beat starts a drum pattern.
+Tap squares to change it. Open Guitar Keys and tap keys or connect an audio
+interface. Use headphones and a clean guitar signal, one note at a time.
+Record 4 bars captures triggered keys and drums. Save loop exports the mix.
+Use take as riff sends it to matching. Sound Vault previews indexed clips.
+Choose Try a demo riff, then Play weave. Click a memory to hear its source.
+Try Leave me a bar to compare two endings. Use headphones for recording.
+Choose Keep this riff before closing the page if you want to revisit it.
+
+The Windows builds share %LOCALAPPDATA%\Jupiter Loom\Archive. Back up that
+whole folder with Loom closed. Uninstalling leaves your archive in place.
+Source builds use the repository data and sound_vault folders separately.
+Keep your original files. Imported listening copies are mono at 22.05 kHz.
+The demo uses four original Jupiter One Intro Theme stems on a clean start.
+
+Local Qwen needs an existing Lemonade server and Qwen3.5-4B-GGUF on port
+13305. Built-in exercises work without it. Speech needs a browser with a
+local English voice. The optional online lesson check contacts Guitar World.
+Timing depends on the selected tempo and audio device. Matches suggest
+similarity and do not establish authorship or a riff's true origin.
+
+https://github.com/jupiter1ne/memoryos/releases/tag/loom-v0.1.0-beta.2

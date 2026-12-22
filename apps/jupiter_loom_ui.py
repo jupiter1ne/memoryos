@@ -1,6 +1,10 @@
 """Shared Loom controls for standalone use and Jupiter Sound."""
+if __package__:
+    from . import loom_instruments
+else:
+    import loom_instruments
 
-LOOM_STYLE = r"""  #loom {background:#181513;color:#fff0d6;width:min(720px,94vw);max-height:94vh;
+LOOM_STYLE = loom_instruments.STYLE + r"""  #loom {background:#181513;color:#fff0d6;width:min(720px,94vw);max-height:94vh;
     padding:0;border:1px solid #684532;border-radius:16px;box-shadow:0 22px 90px #000b}
   #loom::backdrop {background:#090707da}
   #loom img {display:block;width:100%;height:auto;object-fit:contain;background:#090706}
@@ -58,6 +62,7 @@ LOOM_PANEL = r"""<dialog id="loom" aria-label="Jupiter Loom">
   <img src="/assets/jupiter_loom.png" alt="Jupiter Loom">
   <button class="btn" id="loomClose">Close</button>
   <section>
+    """ + loom_instruments.PANEL + r"""
     <div class="bar-group">
       <button class="btn primary" id="loomRecord">● Record 4 bars</button>
       <button class="btn" id="loomTrack">Use armed track</button>
@@ -168,6 +173,7 @@ LOOM_SCRIPT = r"""  // Loom auditions stay separate from project stems and never
   const loom = byId("loom"), status = byId("loomStatus"), cards = byId("memories");
   const bars = [...byId("loomBars").children];
   let barSeconds, riff, memories = [], generation = 0, cancelMic, meter;
+""" + loom_instruments.SCRIPT + r"""
   async function postLoom(path,body) {
     const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const data=await r.json();
@@ -213,6 +219,7 @@ LOOM_SCRIPT = r"""  // Loom auditions stay separate from project stems and never
   };
   window.speechSynthesis?.getVoices();
   function haltLoom() {
+    stopBand();
     if (window.speechSynthesis?.speaking) speechSynthesis.cancel();
     generation++;
     if (cancelMic) { cancelMic(); cancelMic = null; }
@@ -936,7 +943,32 @@ body #loom section {padding:clamp(14px,3vw,28px);gap:16px}
       .sort((a,b)=>(b.days??-1)-(a.days??-1));
     paintShelf();
   }
-  if (location.pathname === "/" || document.body.dataset.standalone) refreshArchive().catch(()=>{});
+  if (location.pathname === "/" || document.body.dataset.standalone) {
+    refreshArchive().catch(()=>{});
+    byId("soundShelf").hidden=false;
+    byId("soundShelf").ontoggle=async()=>{
+      if(!byId("soundShelf").open)return;
+      const clips=byId("clips");clips.textContent="Opening your vault…";
+      try{
+        const res=await fetch("/api/loom/vault");
+        const data=await res.json();clips.replaceChildren();
+        for(const t of data.clips){
+          const b=document.createElement("button");b.className="btn";b.textContent="▶ "+t.title;
+          b.onclick=async()=>{
+            haltLoom();ctx.resume();const token=generation;
+            try{
+              const audio=await excerpt(t);if(token!==generation)return;
+              schedule(audio,ctx.currentTime+.05,audio.duration,.8);
+              status.textContent=t.title+" · Vault preview";
+              if(t.personal)logPlay(t);
+            }catch(e){status.textContent=e.message;}
+          };
+          clips.append(b);
+        }
+        if(!data.clips.length)clips.textContent="Add a recording to your archive to begin.";
+      }catch(e){clips.textContent="Couldn’t open the vault.";}
+    };
+  }
   byId("archiveFile").onchange = e => {
     const f=e.target.files[0];
     if (!f) return;
